@@ -35,10 +35,9 @@ STATE_FILE = Path(os.getenv("RSVP_DATA_DIR", "").strip() or (BASE / "data")) / "
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 
 app = FastAPI(title="RSVP Agent — Sarvam Voice Agents", version="4.0")
-app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
-# Same files under a second, unusual path: some web servers (e.g. an old Django nginx rule for /static/) answer /static/ themselves
-# with 404, which leaves the page without CSS/JS. The page now loads its files from /rsvp-assets/.
-app.mount("/rsvp-assets", StaticFiles(directory=BASE / "static"), name="assets")
+# The page now carries its own CSS and JavaScript inside templates/index.html, so the static folder is optional.
+if (BASE / "static").is_dir():
+    app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 
 STATE_LOCK = threading.RLock()
@@ -576,7 +575,10 @@ async def start_next_real_call_after_delay(delay=2):
 
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
-    return templates.TemplateResponse(request=request, name="index.html", context={"state": public_state()})
+    state = public_state()
+    return templates.TemplateResponse(request=request, name="index.html",
+                                      context={"state": state, "default_voices": DEFAULT_VOICE_CATALOG,
+                                               "voices": parse_voice_catalog(state.get("agent", {}).get("voice_catalog", ""))})
 
 
 @app.get("/api/state")
@@ -615,6 +617,8 @@ async def build(request: Request):
     for key, limit in (("ai_name", 40), ("male_voice_name", 40), ("female_voice_name", 40), ("voice_pitch", 30), ("voice_volume", 30)):
         if key in data:
             agent[key] = re.sub(r"[\r\n]+", " ", str(data[key] or "")).strip()[:limit]
+    if "voice_catalog" in data:
+        agent["voice_catalog"] = str(data["voice_catalog"] or "").replace("\r", "").strip()[:4000]
     if "follow_caller_language" in data:
         agent["follow_caller_language"] = bool(data["follow_caller_language"])
     if "inbound_same_as_outbound" in data:
@@ -939,6 +943,28 @@ LANGUAGE_NAMES = {"en-IN": "English", "ta-IN": "Tamil", "hi-IN": "Hindi", "te-IN
 def ai_name_rule(agent):
     name = str(agent.get("ai_name", "") or "").strip()
     return (f"Your own name is {name}; if you introduce yourself or are asked your name, say {name}. " if name else "")
+
+
+DEFAULT_VOICE_CATALOG = "\n".join([
+    "Anand - Documentary Voice | Male | A clear, low and slow male voice in Hindi.",
+    "Sanchita - English Market Analyst | Female | A high-energy, bright and light female voice in English. Best for share market and finance updates.",
+    "Shubh - AI Companion | Male | A low and lively male voice in English and Hindi.",
+    "Shubh - Expressive Banking Agent | Male | A warm, soft-spoken and expressive male voice in English and Hindi. Best for banking.",
+    "Simran - Expressive Banking Agent | Female | Expressive banking-agent voice.",
+])
+
+
+def parse_voice_catalog(text):
+    """Voices for the dashboard lists: [{label, gender, note}]. Empty text means the built-in list."""
+    out = []
+    for line in str(text or DEFAULT_VOICE_CATALOG).splitlines():
+        parts = [x.strip() for x in line.split("|")]
+        if not parts or not parts[0]:
+            continue
+        g = (parts[1] if len(parts) > 1 else "").lower()
+        out.append({"label": parts[0], "gender": "female" if g.startswith("f") else "male" if g.startswith("m") else "",
+                    "note": parts[2] if len(parts) > 2 else ""})
+    return out
 
 
 def language_rule(agent):
@@ -2841,5 +2867,3 @@ if __name__ == "__main__":
     print("Sarvam webhook endpoint: /api/sarvam/webhook")
     print("Inbound call-back webhook: /api/sarvam/inbound-webhook | on-start hook: /api/sarvam/inbound-context")
     uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")
-
-
