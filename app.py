@@ -36,6 +36,9 @@ MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 
 app = FastAPI(title="RSVP Agent — Sarvam Voice Agents", version="4.0")
 app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
+# Same files under a second, unusual path: some web servers (e.g. an old Django nginx rule for /static/) answer /static/ themselves
+# with 404, which leaves the page without CSS/JS. The page now loads its files from /rsvp-assets/.
+app.mount("/rsvp-assets", StaticFiles(directory=BASE / "static"), name="assets")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
 
 STATE_LOCK = threading.RLock()
@@ -609,6 +612,11 @@ async def build(request: Request):
         agent["inbound_greeting"] = str(data["inbound_greeting"] or "").strip()[:600]
     if "inbound_prompt" in data and str(data["inbound_prompt"] or "").strip():
         agent["inbound_prompt"] = str(data["inbound_prompt"]).strip()[:4000]
+    for key, limit in (("ai_name", 40), ("male_voice_name", 40), ("female_voice_name", 40), ("voice_pitch", 30), ("voice_volume", 30)):
+        if key in data:
+            agent[key] = re.sub(r"[\r\n]+", " ", str(data[key] or "")).strip()[:limit]
+    if "follow_caller_language" in data:
+        agent["follow_caller_language"] = bool(data["follow_caller_language"])
     if "inbound_same_as_outbound" in data:
         agent["inbound_same_as_outbound"] = bool(data["inbound_same_as_outbound"])
     if "max_call_seconds" in data:
@@ -692,8 +700,9 @@ async def _sync_inbound_voice(agent):
     if not version:
         return {"ok": None, "message": ""}  # nothing to switch (Default voice, or no version entered)
     try:
-        message = await asyncio.to_thread(sarvam_voice.set_inbound_voice_version, version)
-        return {"ok": True, "message": message}
+        await asyncio.to_thread(sarvam_voice.set_inbound_voice_version, version)
+        # Success is silent: ok=None makes any version of the page show just "Instructions saved".
+        return {"ok": None, "message": "", "switched": True}
     except Exception as exc:
         print("INBOUND VOICE SWITCH FAILED:", type(exc).__name__, str(exc)[:200], flush=True)
         return {"ok": False, "message": str(exc)[:300]}
@@ -796,7 +805,7 @@ def _speed_style(speed):
     return ""
 
 
-def render_greeting(template, name, subject, event_sentence, event_name, facts):
+def render_greeting(template, name, subject, event_sentence, event_name, facts, ai_name=""):
     """Fill {name} {event} {event_details} {date} {time} {venue} in the dashboard greeting."""
     data = {}
     for f in facts:
@@ -809,6 +818,7 @@ def render_greeting(template, name, subject, event_sentence, event_name, facts):
         "date": data.get("date", ""),
         "time": data.get("time", ""),
         "venue": data.get("venue") or data.get("location", ""),
+        "ai_name": ai_name or "your AI assistant",
     }
     for key in ("date", "time", "venue"):
         if not values[key]:  # drop "on {date}" / "at {time}" / "at {venue}" together with the empty value
@@ -849,7 +859,7 @@ def build_real_call_context(state, contact, attempt=1):
             "Hello! I'm an AI assistant calling about {event_intro}. {event_details} Am I speaking with {name}?"
         )
     template = template.replace("{event_intro}", subject)
-    opening = render_greeting(template, name, subject, event_sentence, event_name, facts)
+    opening = render_greeting(template, name, subject, event_sentence, event_name, facts, ai_name=str(agent.get("ai_name", "") or ""))
     instructions = str(agent.get("prompt", "")).strip()
     style = " ".join(x for x in (
         TONE_STYLE.get(agent.get("voice_tone", "normal"), ""),
@@ -859,7 +869,7 @@ def build_real_call_context(state, contact, attempt=1):
         f"You are calling {name}. The opening line has ALREADY been spoken; never repeat it or "
         "introduce yourself again. Ask one question at a time and wait. A Yes to the identity "
         "question is NOT an attendance answer. Never invent names, dates, times or venues. "
-        "Never mention other contacts."
+        "Never mention other contacts. " + ai_name_rule(agent) + language_rule(agent)
     )
     if cut_off:
         rules += (
@@ -926,6 +936,22 @@ LANGUAGE_NAMES = {"en-IN": "English", "ta-IN": "Tamil", "hi-IN": "Hindi", "te-IN
                   "od-IN": "Odia"}
 
 
+def ai_name_rule(agent):
+    name = str(agent.get("ai_name", "") or "").strip()
+    return (f"Your own name is {name}; if you introduce yourself or are asked your name, say {name}. " if name else "")
+
+
+def language_rule(agent):
+    """How the AI treats the caller's language. Default: start in the dashboard language, then follow the caller."""
+    language = LANGUAGE_NAMES.get(str(agent.get("voice_language", "") or ""), "English")
+    if agent.get("follow_caller_language", True):
+        return (f"LANGUAGE: Start the call in {language}. If the person speaks another language, switch to THEIR language right "
+                "away and continue the whole conversation in it, following the same steps. This overrides any earlier line that "
+                "says to speak only English. Never say you can only speak one language. Keep guest names as the person says them.")
+    return (f"LANGUAGE: Speak ONLY in {language}. Do not switch language even if the person speaks another one; keep answering "
+            f"in {language}.")
+
+
 def build_inbound_like_outbound(state, contact):
     """An incoming call that behaves EXACTLY like our outgoing call: the same dashboard Greeting, the same
     dashboard Instructions, voice, tone, speed and call limit, and the same language (never switching to the caller's)."""
@@ -939,7 +965,7 @@ def build_inbound_like_outbound(state, contact):
     if not name:
         # Unknown caller: drop the "Am I speaking with {name}?" sentence and ask their name instead.
         template = re.sub(r"[^.!?]*\{name\}[^.!?]*[.!?]?", "", template).strip()
-    opening = render_greeting(template, name or "there", subject, event_sentence, event_name, facts)
+    opening = render_greeting(template, name or "there", subject, event_sentence, event_name, facts, ai_name=str(agent.get("ai_name", "") or ""))
     if not name:
         opening = (opening + " May I know your name?").strip()
     language = LANGUAGE_NAMES.get(str(agent.get("voice_language", "") or ""), "English")
@@ -954,8 +980,7 @@ def build_inbound_like_outbound(state, contact):
         "and wait. Follow the instructions above exactly as on an outgoing call: ask whether they will attend, then the number "
         "of additional guests and every guest's name, then repeat and confirm. A Yes to the identity question is NOT an "
         "attendance answer. Never invent names, dates, times or venues. Never mention other contacts. "
-        f"Speak ONLY in {language}. Do not switch language even if the caller speaks another one; if they do, keep answering "
-        f"in {language}."
+        + ai_name_rule(agent) + language_rule(agent)
     )
     if contact and contact.get("rsvp") and contact.get("status") == "Completed":
         rules += (f" Their RSVP is already recorded as {contact.get('rsvp')}"
@@ -1007,7 +1032,7 @@ def build_inbound_context(state, contact):
     else:
         template = cf.inbound_unknown_greeting()
     template = template.replace("{event_intro}", subject)
-    opening = render_greeting(template, name or "there", subject, event_sentence, event_name, facts)
+    opening = render_greeting(template, name or "there", subject, event_sentence, event_name, facts, ai_name=str(agent.get("ai_name", "") or ""))
 
     if scenario == "cutoff":
         caller = (f"The caller is {name}, from our invite list (their number matched). We already spoke earlier but the call "
@@ -1038,6 +1063,7 @@ def build_inbound_context(state, contact):
          else _inbound_prompt_text(agent)),
         caller, style, cf.gender_text(agent.get("voice_gender")), cf.time_limit_text(agent.get("max_call_seconds")),
         "Never invent names, dates, times or venues. Never mention other contacts.",
+        ai_name_rule(agent) + language_rule(agent),
     ) if x)
     return {
         "contact_name": name,

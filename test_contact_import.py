@@ -202,7 +202,7 @@ with mock.patch.object(sarvam_voice.requests, "request", side_effect=lambda m, u
 c.post("/api/reset")
 with mock.patch.object(sarvam_voice, "set_inbound_voice_version", return_value="switched") as sw:
     r = c.post("/api/build", json={"prompt": app.DEFAULT_PROMPT, "voice_gender": "female", "inbound_female_version": "3", "inbound_male_version": "4"}).json()
-    assert r["inbound_voice"] == {"ok": True, "message": "switched"} and sw.call_args.args == ("3",)
+    assert r["inbound_voice"] == {"ok": None, "message": "", "switched": True} and sw.call_args.args == ("3",)
     c.post("/api/build", json={"prompt": app.DEFAULT_PROMPT, "voice_gender": "male"}); assert sw.call_args.args == ("4",)
     n = sw.call_count
     r = c.post("/api/build", json={"prompt": app.DEFAULT_PROMPT, "voice_gender": ""}).json(); assert sw.call_count == n and r["inbound_voice"]["ok"] is None
@@ -251,7 +251,7 @@ def _test_inbound_like_outbound():
     out = app.build_real_call_context(st, st["contacts"][0], 1)
     assert known["opening_message"] == out["opening_message"], (known["opening_message"], out["opening_message"])
     assert "Call the invited guests and confirm attendance." in known["call_instructions"]
-    assert "Speak ONLY in English" in known["call_instructions"]
+    assert "Start the call in English" in known["call_instructions"]
     unk = app.build_inbound_context(st, None)
     assert "{name}" not in unk["opening_message"] and "Am I speaking with" not in unk["opening_message"]
     assert unk["opening_message"].endswith("May I know your name?"), unk["opening_message"]
@@ -296,3 +296,45 @@ def _test_restart_never_calls():
     print("restart never calls ok")
 
 _test_restart_never_calls()
+
+
+def _test_labelled_docx():
+    import io
+    from docx import Document
+    import contact_import as ci
+    d = Document(); d.add_paragraph("Name: Raja Sekar"); d.add_paragraph("Phone: 6381825818")
+    d.add_paragraph("Name: Menaka"); d.add_paragraph("Mobile: +91 90000 00002")
+    b = io.BytesIO(); d.save(b)
+    r = ci.parse_contacts("Raja Sekar.docx", b.getvalue())
+    got = [(c["name"], c["phone"]) for c in r["contacts"]]
+    assert got == [("Raja Sekar", "+916381825818"), ("Menaka", "+919000000002")], got
+    print("labelled docx import ok")
+
+_test_labelled_docx()
+
+
+def _test_follow_language():
+    st = {"agent": {"greeting": "Hello {name}!", "prompt": "Speak naturally in English.", "voice_language": "en-IN"},
+          "contacts": [{"name": "Raja", "phone": "+919000000001", "status": "Ready"}], "knowledge": []}
+    c = st["contacts"][0]
+    for build in (lambda: app.build_real_call_context(st, c, 1), lambda: app.build_inbound_like_outbound(st, c)):
+        txt = build()["call_instructions"]
+        assert "Start the call in English" in txt and "switch to THEIR language" in txt and "Speak ONLY" not in txt
+    st["agent"]["follow_caller_language"] = False
+    assert "Speak ONLY in English" in app.build_real_call_context(st, c, 1)["call_instructions"]
+    print("follow-language ok")
+
+_test_follow_language()
+
+
+def _test_ai_name():
+    st = {"agent": {"greeting": "Hi {name}, this is {ai_name} calling about {event_intro}.", "prompt": "x", "ai_name": "Simran"},
+          "contacts": [{"name": "Raja", "phone": "+919000000001", "status": "Ready"}], "knowledge": []}
+    c = st["contacts"][0]
+    out = app.build_real_call_context(st, c, 1)
+    assert "this is Simran calling" in out["opening_message"] and "Your own name is Simran" in out["call_instructions"], out
+    st["agent"]["ai_name"] = ""
+    assert "your AI assistant" in app.build_real_call_context(st, c, 1)["opening_message"]
+    print("ai name ok")
+
+_test_ai_name()

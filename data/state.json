@@ -9,8 +9,8 @@
     "voice_language": "en-IN",
     "voice_tone": "normal",
     "voice_speed": 1.5,
-    "greeting": "Hello! I'm an AI assistant calling about our upcoming event. The event is on {date} at {time} at {venue}. Am I speaking with {name}?",
-    "inbound_greeting": "Hello {name}! I called you earlier about the event on {date} at {time}, but you could not take the call. Are you free to talk now?",
+    "greeting": "Hello! I'm Abarna AI assistant calling about our upcoming event. The event is on {date} at {time} at {venue}. Am I speaking with {name}?",
+    "inbound_greeting": "Hello {name}! I'm Abarna I called you earlier about the event on {date} at {time}, but you could not take the call. Are you free to talk now?",
     "max_call_seconds": 50,
     "retry_enabled": true,
     "retry_interval_minutes": 60,
@@ -25,7 +25,14 @@
     "male_app_id": "Male-Agent-a6b4100d-4745",
     "male_app_version": "6",
     "inbound_prompt": "Call the invited guests for Friday's event and confirm whether they will attend.\n\nStart by greeting each guest politely and introducing yourself as an AI assistant calling on behalf of the event organiser.\n\nAsk whether they will attend Friday's event.\n\nIf YES, ask whether they are bringing any additional guests. Ask how many guests are coming and collect every additional guest's name.\n\nIf NO, record their RSVP as No, thank them, and end the call.\n\nIf MAYBE, record their RSVP as Maybe and thank them politely.\n\nRepeat the attendance status, additional guest count, and guest names to confirm everything is correct.\n\nAsk one question at a time, speak naturally in English, and never invent guest information. Thank the guest and end the call.\nStart by introducing yourself as an AI assistant and asking whether the invited guest will attend Friday's event.\n\nIf Yes: Record RSVP as Yes. Ask whether they will bring any additional guests. If yes, ask how many guests and collect every additional guest's name. Confirm the details before ending.\n\nIf No: Record RSVP as No, thank the guest and end the call.\n\nIf Maybe: Record RSVP as Maybe, thank the guest and end the call.\n\nIf the guest cannot provide a name, do not invent it. If they ask to stop, end the call politely.\n\nAsk one question at a time. Do not invent event details. Repeat the final RSVP details for confirmation. Thank the guest and end the call.",
-    "retry_incomplete": true
+    "retry_incomplete": true,
+    "inbound_same_as_outbound": true,
+    "one_agent_id": "RSVP-male-75de56ed-9883",
+    "one_female_version": "3",
+    "one_male_version": "2",
+    "inbound_female_version": "",
+    "inbound_male_version": "",
+    "follow_caller_language": true
   },
   "knowledge": [],
   "webhook": {
@@ -34,25 +41,91 @@
   },
   "contacts": [
     {
-      "name": "Raja",
-      "phone": "+918903632050",
-      "status": "No answer",
-      "rsvp": "",
-      "guests": "",
+      "name": "Raja Sekar",
+      "phone": "+916381825818",
+      "status": "Completed",
+      "rsvp": "Yes",
+      "guests": "மனோஜ்",
       "attempts": 1,
-      "attempt_id": "969c217c-dbd1-4fe9-ba60-415d94419ce6",
+      "attempt_id": "5fe7a590-9ffc-4438-bcef-2eba8aafe12f",
       "app_id": "Male-Agent-a6b4100d-4745",
-      "sent_summary": "agent Male-Agent-a6b4100d-4745 v6; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: \"Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I \"",
-      "sent_greeting": "Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja?",
-      "call_status": "no_answer",
-      "interaction_id": "NO_INTERACTION_ID",
-      "duration": 0.0,
+      "sent_summary": "agent Male-Agent-a6b4100d-4745 v6; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: \"Hello! I'm Raju AI assistant calling about our upcoming event. The event is on Friday. Am \"",
+      "sent_greeting": "Hello! I'm Raju AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+      "outbound_opening_message": "Hello! I'm Raju AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+      "outbound_call_instructions": "Call the invited guests for Friday's event and confirm whether they will attend.\n\nStart by greeting each guest politely and introducing yourself as an AI assistant calling on behalf of the event organiser.\n\nAsk whether they will attend Friday's event.\n\nIf YES, ask whether they are bringing any additional guests. Ask how many guests are coming and collect every additional guest's name.\n\nIf NO, record their RSVP as No, thank them, and end the call.\n\nIf MAYBE, record their RSVP as Maybe and thank them politely.\n\nRepeat the attendance status, additional guest count, and guest names to confirm everything is correct.\n\nAsk one question at a time, speak naturally in English, and never invent guest information. Thank the guest and end the call.\nStart by introducing yourself as an AI assistant and asking whether the invited guest will attend Friday's event.\n\nIf Yes: Record RSVP as Yes. Ask whether they will bring any additional guests. If yes, ask how many guests and collect every additional guest's name. Confirm the details before ending.\n\nIf No: Record RSVP as No, thank the guest and end the call.\n\nIf Maybe: Record RSVP as Maybe, thank the guest and end the call.\n\nIf the guest cannot provide a name, do not invent it. If they ask to stop, end the call politely.\n\nAsk one question at a time. Do not invent event details. Repeat the final RSVP details for confirmation. Thank the guest and end the call.\n\nUse a natural, neutral tone. Speak briskly and keep every reply very short.\n\nYou are a male assistant: in gendered languages use masculine forms when speaking about yourself.\n\nHARD TIME LIMIT: the whole call must finish within 50 seconds. Use very short sentences (under 12 words), one question at a time, no small talk, and do not repeat yourself. If the RSVP is still not settled after about 35 seconds, thank the person and end the call. End the call as soon as the RSVP and guest names are confirmed.\n\nYou are calling Raja Sekar. The opening line has ALREADY been spoken; never repeat it or introduce yourself again. Ask one question at a time and wait. A Yes to the identity question is NOT an attendance answer. Never invent names, dates, times or venues. Never mention other contacts. LANGUAGE: Start the call in English. If the person speaks another language, switch to THEIR language right away and continue the whole conversation in it, following the same steps. This overrides any earlier line that says to speak only English. Never say you can only speak one language. Keep guest names as the person says them.",
+      "call_status": "connected",
+      "interaction_id": "20261202/a58d16b7-11:17:28-aw17024f",
+      "duration": 34.26095199584961,
       "failure_reason": "NO_FAILURE_REASON",
-      "processed_attempt_id": "969c217c-dbd1-4fe9-ba60-415d94419ce6",
-      "call_ended_at": "2026-11-18T10:03:43.108200+00:00",
+      "sarvam_variables": {
+        "opening_message": "Hello! I'm Raju AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+        "call_instructions": "Call the invited guests for Friday's event and confirm whether they will attend.\n\nStart by greeting each guest politely and introducing yourself as an AI assistant calling on behalf of the event organiser.\n\nAsk whether they will attend Friday's event.\n\nIf YES, ask whether they are bringing any additional guests. Ask how many guests are coming and collect every additional guest's name.\n\nIf NO, record their RSVP as No, thank them, and end the call.\n\nIf MAYBE, record their RSVP as Maybe and thank them politely.\n\nRepeat the attendance status, additional guest count, and guest names to confirm everything is correct.\n\nAsk one question at a time, speak naturally in English, and never invent guest information. Thank the guest and end the call.\nStart by introducing yourself as an AI assistant and asking whether the invited guest will attend Friday's event.\n\nIf Yes: Record RSVP as Yes. Ask whether they will bring any additional guests. If yes, ask how many guests and collect every additional guest's name. Confirm the details before ending.\n\nIf No: Record RSVP as No, thank the guest and end the call.\n\nIf Maybe: Record RSVP as Maybe, thank the guest and end the call.\n\nIf the guest cannot provide a name, do not invent it. If they ask to stop, end the call politely.\n\nAsk one question at a time. Do not invent event details. Repeat the final RSVP details for confirmation. Thank the guest and end the call.\n\nUse a natural, neutral tone. Speak briskly and keep every reply very short.\n\nYou are a male assistant: in gendered languages use masculine forms when speaking about yourself.\n\nHARD TIME LIMIT: the whole call must finish within 50 seconds. Use very short sentences (under 12 words), one question at a time, no small talk, and do not repeat yourself. If the RSVP is still not settled after about 35 seconds, thank the person and end the call. End the call as soon as the RSVP and guest names are confirmed.\n\nYou are calling Raja Sekar. The opening line has ALREADY been spoken; never repeat it or introduce yourself again. Ask one question at a time and wait. A Yes to the identity question is NOT an attendance answer. Never invent names, dates, times or venues. Never mention other contacts. LANGUAGE: Start the call in English. If the person speaks another language, switch to THEIR language right away and continue the whole conversation in it, following the same steps. This overrides any earlier line that says to speak only English. Never say you can only speak one language. Keep guest names as the person says them.",
+        "call_summary": "Raju AI assistant confirmed Raja Sekar's attendance for the upcoming Friday event and noted that he will be accompanied by a friend named Manoj."
+      },
+      "result_status": "RSVP read from transcript",
+      "processed_attempt_id": "5fe7a590-9ffc-4438-bcef-2eba8aafe12f",
+      "call_ended_at": "2026-12-02T05:48:02",
       "reconciled_from": "sarvam_analytics",
-      "next_retry_at": "2026-11-18T16:33:43",
-      "retry_note": "Attempt 1 of 5 not answered. Next try about 18 Nov 16:33"
+      "next_retry_at": "2026-12-02T12:21:21",
+      "retry_note": "Attempt 1 of 5 ended before the RSVP was recorded. Next try about 02 Dec 12:21",
+      "transcript": [
+        {
+          "role": "agent",
+          "en_text": "Hello! I'm Raju AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+          "language": "English"
+        },
+        {
+          "role": "user",
+          "en_text": "Ah yes.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "Great. Will you be attending the event this Friday?",
+          "language": "English"
+        },
+        {
+          "role": "user",
+          "en_text": "ஆமா.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "சரி. கூட வேற யாரையாவது கூட்டிட்டு வரீங்களா?",
+          "language": "Tamil"
+        },
+        {
+          "role": "user",
+          "en_text": "ஆமா, ஃப்ரெண்டு ஒருத்தன் வர்றான்.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "ஓ சரி. அவங்க பெயர் என்னன்னு சொல்ல முடியுமா?",
+          "language": "Tamil"
+        },
+        {
+          "role": "user",
+          "en_text": "மனோஜ்.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "சரி. நீங்க வர்றீங்க, கூட மனோஜ் வர்றாரு. இது சரிதானே?",
+          "language": "Tamil"
+        },
+        {
+          "role": "user",
+          "en_text": "ஆமா சார் தான்.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "ரொம்ப நன்றி. Friday-க்கு உங்களை பார்க்கிறோம். Bye!",
+          "language": "Tamil"
+        }
+      ],
+      "rsvp_source": "transcript"
     }
   ],
   "tests": [
@@ -995,6 +1068,148 @@
       "processed_attempt_id": "950e53c0-1ec3-4e91-8cda-6a57f5e3ba5d",
       "call_ended_at": "2026-11-16T11:58:28.301356+00:00",
       "reconciled_from": "sarvam_analytics"
+    },
+    {
+      "name": "Raja",
+      "phone": "+918903632050",
+      "status": "No answer",
+      "rsvp": "",
+      "guests": "",
+      "attempts": 1,
+      "attempt_id": "969c217c-dbd1-4fe9-ba60-415d94419ce6",
+      "app_id": "Male-Agent-a6b4100d-4745",
+      "sent_summary": "agent Male-Agent-a6b4100d-4745 v6; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: \"Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I \"",
+      "sent_greeting": "Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja?",
+      "call_status": "no_answer",
+      "interaction_id": "NO_INTERACTION_ID",
+      "duration": 0.0,
+      "failure_reason": "NO_FAILURE_REASON",
+      "processed_attempt_id": "969c217c-dbd1-4fe9-ba60-415d94419ce6",
+      "call_ended_at": "2026-11-18T10:03:43.108200+00:00",
+      "reconciled_from": "sarvam_analytics",
+      "next_retry_at": "2026-11-18T16:33:43",
+      "retry_note": "Attempt 1 of 5 not answered. Next try about 18 Nov 16:33"
+    },
+    {
+      "name": "Raja Sekar",
+      "phone": "+916381825818",
+      "status": "No answer",
+      "rsvp": "",
+      "guests": "",
+      "attempts": 1,
+      "attempt_id": "7ca279d0-b220-4778-a94b-5ac9e53f54f0",
+      "app_id": "Female-Agen-52ca3214-e6d9",
+      "sent_summary": "agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: \"Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I \"",
+      "sent_greeting": "Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+      "outbound_opening_message": "Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+      "outbound_call_instructions": "Call the invited guests for Friday's event and confirm whether they will attend.\n\nStart by greeting each guest politely and introducing yourself as an AI assistant calling on behalf of the event organiser.\n\nAsk whether they will attend Friday's event.\n\nIf YES, ask whether they are bringing any additional guests. Ask how many guests are coming and collect every additional guest's name.\n\nIf NO, record their RSVP as No, thank them, and end the call.\n\nIf MAYBE, record their RSVP as Maybe and thank them politely.\n\nRepeat the attendance status, additional guest count, and guest names to confirm everything is correct.\n\nAsk one question at a time, speak naturally in English, and never invent guest information. Thank the guest and end the call.\nStart by introducing yourself as an AI assistant and asking whether the invited guest will attend Friday's event.\n\nIf Yes: Record RSVP as Yes. Ask whether they will bring any additional guests. If yes, ask how many guests and collect every additional guest's name. Confirm the details before ending.\n\nIf No: Record RSVP as No, thank the guest and end the call.\n\nIf Maybe: Record RSVP as Maybe, thank the guest and end the call.\n\nIf the guest cannot provide a name, do not invent it. If they ask to stop, end the call politely.\n\nAsk one question at a time. Do not invent event details. Repeat the final RSVP details for confirmation. Thank the guest and end the call.\n\nUse a natural, neutral tone. Speak briskly and keep every reply very short.\n\nYou are a female assistant: in gendered languages use feminine forms when speaking about yourself.\n\nHARD TIME LIMIT: the whole call must finish within 50 seconds. Use very short sentences (under 12 words), one question at a time, no small talk, and do not repeat yourself. If the RSVP is still not settled after about 35 seconds, thank the person and end the call. End the call as soon as the RSVP and guest names are confirmed.\n\nYou are calling Raja Sekar. The opening line has ALREADY been spoken; never repeat it or introduce yourself again. Ask one question at a time and wait. A Yes to the identity question is NOT an attendance answer. Never invent names, dates, times or venues. Never mention other contacts.",
+      "call_status": "no_answer",
+      "interaction_id": "NO_INTERACTION_ID",
+      "duration": 0.0,
+      "failure_reason": "NO_FAILURE_REASON",
+      "processed_attempt_id": "7ca279d0-b220-4778-a94b-5ac9e53f54f0",
+      "call_ended_at": "2026-11-27T11:37:18.465265+00:00",
+      "reconciled_from": "sarvam_analytics",
+      "next_retry_at": "2026-11-27T18:07:18",
+      "retry_note": "Attempt 1 of 5 not answered. Next try about 27 Nov 18:07"
+    },
+    {
+      "name": "Raja Sekar",
+      "phone": "+916381825818",
+      "status": "Completed",
+      "rsvp": "Yes",
+      "guests": "Manoj",
+      "attempts": 1,
+      "attempt_id": "e1ec16b9-45d6-4a56-974e-3cbfd39e0391",
+      "app_id": "Female-Agen-52ca3214-e6d9",
+      "sent_summary": "agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: \"Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I \"",
+      "sent_greeting": "Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+      "outbound_opening_message": "Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+      "outbound_call_instructions": "Call the invited guests for Friday's event and confirm whether they will attend.\n\nStart by greeting each guest politely and introducing yourself as an AI assistant calling on behalf of the event organiser.\n\nAsk whether they will attend Friday's event.\n\nIf YES, ask whether they are bringing any additional guests. Ask how many guests are coming and collect every additional guest's name.\n\nIf NO, record their RSVP as No, thank them, and end the call.\n\nIf MAYBE, record their RSVP as Maybe and thank them politely.\n\nRepeat the attendance status, additional guest count, and guest names to confirm everything is correct.\n\nAsk one question at a time, speak naturally in English, and never invent guest information. Thank the guest and end the call.\nStart by introducing yourself as an AI assistant and asking whether the invited guest will attend Friday's event.\n\nIf Yes: Record RSVP as Yes. Ask whether they will bring any additional guests. If yes, ask how many guests and collect every additional guest's name. Confirm the details before ending.\n\nIf No: Record RSVP as No, thank the guest and end the call.\n\nIf Maybe: Record RSVP as Maybe, thank the guest and end the call.\n\nIf the guest cannot provide a name, do not invent it. If they ask to stop, end the call politely.\n\nAsk one question at a time. Do not invent event details. Repeat the final RSVP details for confirmation. Thank the guest and end the call.\n\nUse a natural, neutral tone. Speak briskly and keep every reply very short.\n\nYou are a female assistant: in gendered languages use feminine forms when speaking about yourself.\n\nHARD TIME LIMIT: the whole call must finish within 50 seconds. Use very short sentences (under 12 words), one question at a time, no small talk, and do not repeat yourself. If the RSVP is still not settled after about 35 seconds, thank the person and end the call. End the call as soon as the RSVP and guest names are confirmed.\n\nYou are calling Raja Sekar. The opening line has ALREADY been spoken; never repeat it or introduce yourself again. Ask one question at a time and wait. A Yes to the identity question is NOT an attendance answer. Never invent names, dates, times or venues. Never mention other contacts. LANGUAGE: Start the call in English. If the person speaks another language, switch to THEIR language right away and continue the whole conversation in it, following the same steps. This overrides any earlier line that says to speak only English. Never say you can only speak one language. Keep guest names as the person says them.",
+      "call_status": "connected",
+      "interaction_id": "20261202/a58d16b7-10:41:40-aw17197b",
+      "duration": 44.718910217285156,
+      "failure_reason": "NO_FAILURE_REASON",
+      "sarvam_variables": {
+        "opening_message": "Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+        "call_instructions": "Call the invited guests for Friday's event and confirm whether they will attend.\n\nStart by greeting each guest politely and introducing yourself as an AI assistant calling on behalf of the event organiser.\n\nAsk whether they will attend Friday's event.\n\nIf YES, ask whether they are bringing any additional guests. Ask how many guests are coming and collect every additional guest's name.\n\nIf NO, record their RSVP as No, thank them, and end the call.\n\nIf MAYBE, record their RSVP as Maybe and thank them politely.\n\nRepeat the attendance status, additional guest count, and guest names to confirm everything is correct.\n\nAsk one question at a time, speak naturally in English, and never invent guest information. Thank the guest and end the call.\nStart by introducing yourself as an AI assistant and asking whether the invited guest will attend Friday's event.\n\nIf Yes: Record RSVP as Yes. Ask whether they will bring any additional guests. If yes, ask how many guests and collect every additional guest's name. Confirm the details before ending.\n\nIf No: Record RSVP as No, thank the guest and end the call.\n\nIf Maybe: Record RSVP as Maybe, thank the guest and end the call.\n\nIf the guest cannot provide a name, do not invent it. If they ask to stop, end the call politely.\n\nAsk one question at a time. Do not invent event details. Repeat the final RSVP details for confirmation. Thank the guest and end the call.\n\nUse a natural, neutral tone. Speak briskly and keep every reply very short.\n\nYou are a female assistant: in gendered languages use feminine forms when speaking about yourself.\n\nHARD TIME LIMIT: the whole call must finish within 50 seconds. Use very short sentences (under 12 words), one question at a time, no small talk, and do not repeat yourself. If the RSVP is still not settled after about 35 seconds, thank the person and end the call. End the call as soon as the RSVP and guest names are confirmed.\n\nYou are calling Raja Sekar. The opening line has ALREADY been spoken; never repeat it or introduce yourself again. Ask one question at a time and wait. A Yes to the identity question is NOT an attendance answer. Never invent names, dates, times or venues. Never mention other contacts. LANGUAGE: Start the call in English. If the person speaks another language, switch to THEIR language right away and continue the whole conversation in it, following the same steps. This overrides any earlier line that says to speak only English. Never say you can only speak one language. Keep guest names as the person says them.",
+        "user_name": "Manan",
+        "call_summary": "The AI assistant confirmed Raja Sekar's attendance for Friday's event and added one guest, Manoj, to the list."
+      },
+      "result_status": "RSVP read from transcript",
+      "processed_attempt_id": "e1ec16b9-45d6-4a56-974e-3cbfd39e0391",
+      "call_ended_at": "2026-12-02T05:12:25",
+      "reconciled_from": "sarvam_analytics",
+      "next_retry_at": "2026-12-02T11:44:40",
+      "retry_note": "Attempt 1 of 5 ended before the RSVP was recorded. Next try about 02 Dec 11:44",
+      "transcript": [
+        {
+          "role": "agent",
+          "en_text": "Hello! I'm an AI assistant calling about our upcoming event. The event is on Friday. Am I speaking with Raja Sekar?",
+          "language": "English"
+        },
+        {
+          "role": "user",
+          "en_text": "Yes.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "Great. Will you be attending the event this Friday?",
+          "language": "English"
+        },
+        {
+          "role": "user",
+          "en_text": "Yeah.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "That is great. Will you be bringing any additional guests?",
+          "language": "English"
+        },
+        {
+          "role": "user",
+          "en_text": "No.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "Alright. So, you will be attending Friday's event alone. Is that correct?",
+          "language": "English"
+        },
+        {
+          "role": "user",
+          "en_text": "No, we can add one additional list.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "Oh, I see. Could you please tell me the name of that guest?",
+          "language": "English"
+        },
+        {
+          "role": "user",
+          "en_text": "Manoj.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "Got it. So you are attending with one guest, Manoj. Is that correct?",
+          "language": "English"
+        },
+        {
+          "role": "user",
+          "en_text": "Yeah.",
+          "language": "UNKNOWN"
+        },
+        {
+          "role": "agent",
+          "en_text": "Thank you for confirming. We look forward to seeing you and Manoj on Friday. Have a great day!",
+          "language": "English"
+        }
+      ],
+      "rsvp_source": "transcript"
     }
   ]
 }

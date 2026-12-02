@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Genie — AI Agent Builder</title>
-<link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+<link rel="stylesheet" href="/rsvp-assets/style.css">
 </head>
 <body>
 <div class="orb orb1"></div><div class="orb orb2"></div>
@@ -17,7 +17,8 @@
   <div class="genie-pill">✦ &nbsp; Genie</div>
   <h1>What should your agent do?</h1>
   <div class="hero-input"><textarea id="prompt" rows="1">{{ state.agent.prompt }}</textarea><button id="buildBtn">↑</button></div>
-  </section>
+  <p class="hint">Describe the complete job in plain English. Genie will build the agent and tests.</p>
+</section>
 
 <section id="studio" class="studio visible">
   <div class="agent-map">
@@ -47,10 +48,13 @@
           <textarea id="instructionBox" class="instruction" rows="8">{{ state.agent.prompt }}</textarea>
           <div class="voice-options" style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:14px 0;display:grid;gap:10px">
             <strong>Voice preferences</strong>
+            <label for="aiName">AI name (the name the agent gives, e.g. Simran; use {ai_name} in the Greeting)</label>
+            <input id="aiName" maxlength="40" placeholder="e.g. Simran" value="{{ state.agent.get('ai_name', '') }}" style="padding:9px;border-radius:8px;border:1px solid #ddd">
             <label for="voiceLanguage">Language (empty = English)</label>
             <select id="voiceLanguage" style="padding:9px;border-radius:8px;border:1px solid #ddd">
               <option value="">No selection (default)</option><option value="en-IN">English</option><option value="ta-IN">Tamil</option><option value="hi-IN">Hindi</option><option value="te-IN">Telugu</option><option value="ml-IN">Malayalam</option><option value="kn-IN">Kannada</option><option value="mr-IN">Marathi</option><option value="bn-IN">Bengali</option><option value="gu-IN">Gujarati</option><option value="pa-IN">Punjabi</option><option value="od-IN">Odia</option>
             </select>
+            <label style="display:flex;gap:8px;align-items:center;margin:0"><input id="followLang" type="checkbox" style="width:auto" {{ 'checked' if state.agent.get('follow_caller_language', True) else '' }}> <b>Follow the caller's language</b> (start in the language above, then answer in whatever language the person speaks)</label>
             <label for="voiceGender">Voice</label>
             <select id="voiceGender" style="padding:9px;border-radius:8px;border:1px solid #ddd">
               <option value="" {{ 'selected' if not state.agent.get('voice_gender') else '' }}>Default (the agent's own voice)</option>
@@ -91,7 +95,27 @@
             <select id="voiceTone" style="padding:9px;border-radius:8px;border:1px solid #ddd"><option value="normal">Normal</option><option value="friendly">Friendly</option><option value="professional">Professional</option><option value="calm">Calm</option></select>
             <label for="voiceSpeed">Speaking speed: <b id="voiceSpeedLabel">1.0×</b></label>
             <input id="voiceSpeed" type="range" min="0.7" max="1.5" step="0.1" value="1.0" />
+            <div style="display:flex;gap:14px;flex-wrap:wrap">
+              <div><label for="voicePitch">Pitch (as shown in Sarvam)</label><input id="voicePitch" placeholder="Default" value="{{ state.agent.get('voice_pitch', '') }}" style="padding:9px;border-radius:8px;border:1px solid #ddd;width:130px"></div>
+              <div><label for="voiceVolume">Volume (as shown in Sarvam)</label><input id="voiceVolume" placeholder="Default" value="{{ state.agent.get('voice_volume', '') }}" style="padding:9px;border-radius:8px;border:1px solid #ddd;width:130px"></div>
+              <div><label for="maleVoiceName">Male voice name in Sarvam</label><input id="maleVoiceName" placeholder="Shubh" value="{{ state.agent.get('male_voice_name', '') }}" style="padding:9px;border-radius:8px;border:1px solid #ddd;width:130px"></div>
+              <div><label for="femaleVoiceName">Female voice name in Sarvam</label><input id="femaleVoiceName" placeholder="Ishita" value="{{ state.agent.get('female_voice_name', '') }}" style="padding:9px;border-radius:8px;border:1px solid #ddd;width:130px"></div>
+            </div>
+            <small>Speed, pitch, volume and the voice name are set inside Sarvam for each committed version (Sarvam gives apps no way to change them). Saved here, they fill the checklist card below so both stay the same.</small>
             <small>Real calls: greeting, instructions, language, tone and speed are sent to the phone agent on every call. <a href="#" id="previewCall">Preview what the phone agent will receive</a></small><pre id="callPreview" style="white-space:pre-wrap;font-size:12px;background:#f7f7f8;border-radius:8px;padding:8px;display:none"></pre>
+          </div>
+          <div id="sarvamSettings" style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:14px 0;display:grid;gap:10px">
+            <strong>Sarvam agent settings (checklist for each committed version)</strong>
+            <small>Sarvam does not let any app change these settings: its call API only accepts the greeting, the instructions and the starting language, and this app already sends those on every call. Everything below must be set once in Sarvam's agent editor, then committed. Change the values here, press Copy, and follow the list for the Male version and again for the Female version.</small>
+            <div style="display:flex;gap:14px;flex-wrap:wrap">
+              <div><label for="ssTemp">Model temperature</label>
+                <select id="ssTemp" style="padding:9px;border-radius:8px;border:1px solid #ddd"><option>Low</option><option selected>Balanced</option><option>High</option></select></div>
+              <div><label for="ssNudge">Nudge quiet callers after (seconds)</label><input id="ssNudge" type="number" min="3" max="60" value="6" style="padding:9px;border-radius:8px;border:1px solid #ddd;width:90px"></div>
+            </div>
+            <label style="display:flex;gap:8px;align-items:center;margin:0"><input id="ssInterrupt" type="checkbox" style="width:auto" checked> Let callers interrupt</label>
+            <label style="display:flex;gap:8px;align-items:center;margin:0"><input id="ssVoicemail" type="checkbox" style="width:auto"> Leave a message on voicemail (off keeps calls short)</label>
+            <textarea id="ssChecklist" readonly rows="14" style="font-family:ui-monospace,monospace;font-size:12.5px;padding:10px;border-radius:8px;border:1px solid #ddd;width:100%"></textarea>
+            <div><button type="button" id="ssCopy" class="ghost small">Copy checklist</button> <span id="ssCopied" style="font-size:12px;color:#16a34a"></span></div>
           </div>
           <div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px;margin:14px 0;display:grid;gap:10px">
             <strong>Call limits &amp; incoming calls</strong>
@@ -150,9 +174,11 @@
       <div id="testsList" class="tests-list"></div>
       <div id="suggestion" class="suggestion hidden"><div class="bulb">♙</div><div><b>AI suggestion</b><p>Agent saved only the first guest. Ask for every plus-one name and send each one to the sheet.</p><div><button id="fixBtn" class="black">✦ &nbsp; Fix</button><button id="dismissBtn" class="ghost">Dismiss</button></div></div></div>
     </section>
+
     <section class="panel" id="campaigns">
       <div class="section-title"><div><small>OUTBOUND</small><h2>RSVP campaign</h2><small style="display:block;margin-top:4px">Sarvam Voice Agents for real calls</small></div><div style="display:flex;gap:8px"><button id="runDemoCampaign" class="ghost">▶ Browser Demo</button><button id="runCampaign" class="black">☎ Real Campaign</button></div></div>
       <div class="campaign-tools"><label class="upload-btn">＋ Import file<input type="file" id="contactsFile"></label><button id="webhookBtn" class="ghost">⌁ Configure webhook</button><button id="addContactBtn" class="black">＋ Add</button></div>
+      <p class="muted">Import any contact file (CSV, Excel .xlsx/.xls, ODS, Google Sheets download, JSON, Word, PDF, vCard, TXT) with a name and a phone column, or use <b>＋ Add</b> to type one in. New numbers are added to the list; numbers already in it are skipped. A 10-digit number gets +91. Browser Demo runs locally. Real Campaign uses Sarvam Voice Agents. Configure a committed Sarvam agent, telephony connection, outbound phone number, workspace API key, and this app’s public HTTPS URL.</p><p id="sarvamStatus" class="muted">Checking Sarvam configuration…</p>
       <div class="table-wrap"><table><thead><tr><th>Name</th><th>Phone</th><th>Status</th><th>RSVP</th><th>Guests</th></tr></thead><tbody id="contactsBody"></tbody></table></div>
       <section class="recordings-section" style="margin-top:28px;border:1px solid #e5e7eb;border-radius:18px;padding:20px">
         <h3>Call Recordings &amp; Transcripts</h3>
@@ -203,5 +229,5 @@
 </div></div>
 <div id="toast" class="toast"></div>
 <script>window.INIT_STATE={{ state|tojson }};</script>
-<script src="{{ url_for('static', path='app.js') }}"></script>
+<script src="/rsvp-assets/app.js"></script>
 </body></html>

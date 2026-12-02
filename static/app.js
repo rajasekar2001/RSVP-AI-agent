@@ -92,6 +92,11 @@ function voicePrefs() {
         inbound_female_version: $("#inboundFemaleVersion") ? $("#inboundFemaleVersion").value.trim() : undefined,
         inbound_male_version: $("#inboundMaleVersion") ? $("#inboundMaleVersion").value.trim() : undefined,
         male_app_version: $("#maleAppVersion") ? $("#maleAppVersion").value.trim() : undefined,
+        ai_name: $("#aiName") ? $("#aiName").value.trim() : undefined,
+        voice_pitch: $("#voicePitch") ? $("#voicePitch").value.trim() : undefined,
+        voice_volume: $("#voiceVolume") ? $("#voiceVolume").value.trim() : undefined,
+        male_voice_name: $("#maleVoiceName") ? $("#maleVoiceName").value.trim() : undefined,
+        female_voice_name: $("#femaleVoiceName") ? $("#femaleVoiceName").value.trim() : undefined,
         voice_tone: $("#voiceTone")?.value || "normal",
         voice_speed: Number($("#voiceSpeed")?.value || 1),
         greeting: $("#greetingBox") ? $("#greetingBox").value : undefined,
@@ -99,6 +104,7 @@ function voicePrefs() {
         inbound_prompt: $("#inboundPromptBox") ? $("#inboundPromptBox").value : undefined,
         max_call_seconds: $("#maxCallSeconds") ? Number($("#maxCallSeconds").value || 50) : undefined,
         retry_enabled: $("#retryEnabled") ? $("#retryEnabled").checked : undefined,
+        follow_caller_language: $("#followLang") ? $("#followLang").checked : undefined,
         inbound_same_as_outbound: $("#inboundSame") ? $("#inboundSame").checked : undefined,
         retry_incomplete: $("#retryIncomplete") ? $("#retryIncomplete").checked : undefined,
         retry_interval_minutes: $("#retryMinutes") ? Number($("#retryMinutes").value || 60) : undefined,
@@ -120,12 +126,18 @@ function syncVoicePrefs() {
     if ($("#inboundFemaleVersion")) $("#inboundFemaleVersion").value = state.agent?.inbound_female_version || "";
     if ($("#inboundMaleVersion")) $("#inboundMaleVersion").value = state.agent?.inbound_male_version || "";
     if ($("#maleAppVersion")) $("#maleAppVersion").value = state.agent?.male_app_version || "";
+    if ($("#aiName")) $("#aiName").value = state.agent?.ai_name || "";
+    if ($("#voicePitch")) $("#voicePitch").value = state.agent?.voice_pitch || "";
+    if ($("#voiceVolume")) $("#voiceVolume").value = state.agent?.voice_volume || "";
+    if ($("#maleVoiceName")) $("#maleVoiceName").value = state.agent?.male_voice_name || "";
+    if ($("#femaleVoiceName")) $("#femaleVoiceName").value = state.agent?.female_voice_name || "";
     if ($("#voiceTone")) $("#voiceTone").value = state.agent?.voice_tone || "normal";
     if ($("#greetingBox")) $("#greetingBox").value = state.agent?.greeting || "";
     if ($("#inboundGreetingBox")) $("#inboundGreetingBox").value = state.agent?.inbound_greeting || "";
     if ($("#inboundPromptBox")) $("#inboundPromptBox").value = state.agent?.inbound_prompt || "";
     if ($("#maxCallSeconds")) $("#maxCallSeconds").value = state.agent?.max_call_seconds || 50;
     if ($("#retryEnabled")) $("#retryEnabled").checked = state.agent?.retry_enabled !== false;
+    if ($("#followLang")) $("#followLang").checked = state.agent?.follow_caller_language !== false;
     if ($("#inboundSame")) $("#inboundSame").checked = state.agent?.inbound_same_as_outbound !== false;
     if ($("#retryIncomplete")) $("#retryIncomplete").checked = state.agent?.retry_incomplete !== false;
     if ($("#retryMinutes")) $("#retryMinutes").value = state.agent?.retry_interval_minutes || 60;
@@ -721,8 +733,10 @@ if ($("#bars")) {
 
 function inboundVoiceNote(d) {
     const v = d && d.inbound_voice;
-    if (!v || v.ok === null || v.ok === undefined) return "";
-    return v.ok ? ` · ${v.message}` : ` · Incoming-call voice NOT switched: ${v.message}`;
+    // Success (or nothing to switch) adds nothing: the toast stays just "Instructions saved". Only a failure is shown.
+    if (!v || v.ok !== false) return "";
+    const msg = typeof v.message === "string" ? v.message : JSON.stringify(v.message || "");
+    return ` · Incoming-call voice NOT switched: ${msg}`;
 }
 
 if ($("#buildBtn")) {
@@ -1420,3 +1434,64 @@ $("#rpDownload")?.addEventListener("click", async () => {
         toast(`Downloaded ${name}`);
     } catch (e) { toast(e.message, 6000); }
 });
+
+
+// ---- Sarvam agent settings checklist (these settings live inside Sarvam; no API can change them) ----
+(function sarvamChecklist() {
+    const ids = ["ssMaleVoice", "ssFemaleVoice", "ssPitch", "ssVolume", "ssTemp", "ssNudge", "ssInterrupt", "ssVoicemail"];
+    const box = document.getElementById("ssChecklist");
+    if (!box) return;
+    const LANG = { "": "English", "en-IN": "English", "ta-IN": "Tamil", "hi-IN": "Hindi", "te-IN": "Telugu", "ml-IN": "Malayalam",
+                   "kn-IN": "Kannada", "mr-IN": "Marathi", "bn-IN": "Bengali", "gu-IN": "Gujarati", "pa-IN": "Punjabi", "od-IN": "Odia" };
+    const MAP = { ssMaleVoice: ["maleVoiceName", "Shubh"], ssFemaleVoice: ["femaleVoiceName", "Ishita"], ssPitch: ["voicePitch", "Default"], ssVolume: ["voiceVolume", "Default"] };
+    const val = (id) => {
+        if (MAP[id]) { const src = document.getElementById(MAP[id][0]); return (src && src.value.trim()) || MAP[id][1]; }
+        const el = document.getElementById(id); return el ? (el.type === "checkbox" ? el.checked : el.value.trim()) : "";
+    };
+    try {
+        const saved = JSON.parse(localStorage.getItem("ssChecklist") || "{}");
+        ids.forEach((id) => { const el = document.getElementById(id); if (el && id in saved) { if (el.type === "checkbox") el.checked = !!saved[id]; else el.value = saved[id]; } });
+    } catch (e) { /* storage may be blocked: the defaults are fine */ }
+    function render() {
+        const language = LANG[document.getElementById("voiceLanguage")?.value || ""] || "English";
+        const speed = Number(document.getElementById("voiceSpeed")?.value || 1).toFixed(1);
+        const seconds = Number(document.getElementById("maxCallSeconds")?.value || 50);
+        const minutes = Math.max(1, Math.ceil(seconds / 60));
+        const onoff = (b) => (b ? "ON" : "OFF");
+        const common = [
+            `Speaking > Per-language voices: OFF (one voice for the whole call)`,
+            `Speaking > Speaking speed: ${speed}x`,
+            `Speaking > Pitch: ${val("ssPitch")}`,
+            `Speaking > Volume: ${val("ssVolume")}`,
+            `Thinking & knowledge > Model temperature: ${val("ssTemp")}`,
+            `Listening > Let callers interrupt: ${onoff(val("ssInterrupt"))}`,
+            `Language personalisation > Starting language: ${language}`,
+            ...(document.getElementById("followLang")?.checked !== false
+                ? [`Language personalisation > Languages allowed: ${language} plus every language your callers may use (Hindi, Tamil, Telugu, Gujarati ...)`,
+                   `Language personalisation > Switch language during call: ON`]
+                : [`Language personalisation > Languages allowed: ${language} only`,
+                   `Language personalisation > Switch language during call: OFF`]),
+            `In call actions > Nudge quiet callers: ON, after ${val("ssNudge")} seconds`,
+            `In call actions > Leave a message when voicemail is detected: ${onoff(val("ssVoicemail"))}`,
+            `In call actions > Max call length: ${minutes} minute(s) (the app also tells the AI to finish within ${seconds} seconds)`,
+            `Greeting = @opening_message   |   Instructions = @call_instructions   (nothing else)`,
+            `Input variables: call_instructions and opening_message, Send to LLM = ON`,
+        ];
+        box.value = [
+            `VERSION A - MALE`, `Speaking > Voice: ${val("ssMaleVoice")}`, ...common, `Then press Commit and enter the version number in "Version with MALE voice".`,
+            ``,
+            `VERSION B - FEMALE (same agent, change only the voice, then commit again)`, `Speaking > Voice: ${val("ssFemaleVoice")}`,
+            `Everything else exactly as in Version A.`, `Then press Commit and enter the version number in "Version with FEMALE voice".`,
+        ].join("\n");
+        try { const out = {}; ids.forEach((id) => { out[id] = val(id); }); localStorage.setItem("ssChecklist", JSON.stringify(out)); } catch (e) { /* ignore */ }
+    }
+    ids.concat(["voiceLanguage", "voiceSpeed", "maxCallSeconds", "followLang", "voicePitch", "voiceVolume", "maleVoiceName", "femaleVoiceName"]).forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) { el.addEventListener("input", render); el.addEventListener("change", render); }
+    });
+    document.getElementById("ssCopy")?.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(box.value); } catch (e) { box.select(); document.execCommand("copy"); }
+        const note = document.getElementById("ssCopied"); if (note) { note.textContent = "Copied"; setTimeout(() => { note.textContent = ""; }, 1500); }
+    });
+    render();
+})();
