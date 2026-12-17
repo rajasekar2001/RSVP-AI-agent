@@ -1,0 +1,105 @@
+{% set member=request.state.member %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{% set title={'appearance':'Appearance','roles':'Roles & access','overview':'Call overview'}[section] %}
+<title>{{ title }} · La Sirene</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#191a31;font:15px/1.5 Arial,sans-serif}nav{width:224px;position:fixed;inset:0 auto 0 0;padding:26px 15px;background:white;border-right:1px solid #e5e6ee;overflow:auto}.logo{display:flex;align-items:center;gap:8px;font:bold 23px Arial;margin:0 10px 30px}.logo b{background:var(--accent);color:white;border-radius:11px;padding:7px;font-size:16px}.logo small,.vlabel{font:bold 10px Arial;letter-spacing:1px;color:var(--accent)}.vlabel{display:block;margin:30px 14px 12px;color:#737991}
+main{margin-left:224px;padding:32px 5%;max-width:1260px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:30px}h1{font-size:29px;letter-spacing:-1px;margin:0}h2{font-size:18px;margin:0 0 8px}p{color:#636a80;margin:6px 0 18px}.settings-card{border:1px solid #e4e5ef;border-radius:18px;padding:24px;background:white;margin:18px 0}.line{border-top:1px solid #ececf4;padding:14px 0;overflow-wrap:anywhere}.line strong{flex:1;min-width:140px}button,select{font:inherit;padding:10px 15px;border-radius:10px;border:1px solid #dedfe9;cursor:pointer;background:white;color:inherit}button.save{background:var(--accent);border-color:transparent;color:white}fieldset{border:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:10px}legend{font-weight:bold;margin-bottom:12px}label{border:1px solid #dedfe9;display:flex;gap:8px;align-items:center;padding:12px;border-radius:12px;cursor:pointer}label:has(:checked){background:var(--tint);border-color:var(--accent)}input{accent-color:var(--accent)}i{height:15px;width:15px;border-radius:50%}.preview{background:linear-gradient(115deg,#191a36,var(--deep),var(--accent));padding:22px;color:white;border-radius:14px;margin-bottom:22px}.preview strong{display:block;font-size:23px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.stats b{display:block;font-size:28px;color:var(--accent)}#msg{color:var(--accent);font-weight:bold}
+@media(max-width:820px){nav{position:static;display:flex;align-items:center;width:100%;white-space:nowrap;padding:10px}.logo{margin:0 12px}.vlabel{display:none}main{margin:0;padding:20px 15px}.settings-card{padding:15px}.line strong{flex-basis:100%}h1{font-size:24px}}
+</style>{% set member=request.state.member %}
+<style>
+:root{--accent:#6943e9;--tint:#eeeaff;--deep:#392282}
+{% if member.get('theme')=='Teal' %}:root{--accent:#08786d;--tint:#dff6f2;--deep:#11484a}
+{% elif member.get('theme')=='Blue' %}:root{--accent:#205ec7;--tint:#e5efff;--deep:#193979}{% endif %}
+.vlink{display:flex;align-items:center;gap:12px;min-height:45px;padding:0 13px;color:#60657b;text-decoration:none;font:500 14px Arial;border-radius:11px;flex:none}
+.vlink svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.vlink:hover,.vlink[aria-current],.tabs .tab.active,.tabs button:hover,.tabs .contact-chip,.vbrand small,.role-badge{background:var(--tint);color:var(--accent)}
+.role-badge{font-size:12px;padding:6px 10px;border-radius:20px}
+.vbrand rect{fill:var(--accent)}
+.vhero{background:linear-gradient(110deg,#191a36,var(--deep) 60%,var(--accent))}
+.black,#buildBtn,#startCall,#sendChat,.mode-tabs button.active{background:var(--accent)}
+.vstats>div:first-child svg{color:var(--accent)}
+{% if member.get('density')=='Compact' %}
+body .panel,body .vlist,body .vstats>div,body .settings-card{padding:14px}
+body td,body th{padding:8px}body .vhero{padding:18px;margin:12px 0}body .tabs button,body .vlink{min-height:36px;height:36px}body main{padding-top:16px}
+{% endif %}
+{% if request.state.role != 'Super Admin' %}#webhookNode,#webhookBtn,#resetBtn{display:none!important}{% endif %}
+@media(max-width:600px){.top-right .role-badge{display:none}}
+</style>
+
+<style>
+.tabs a.vlink{font-weight:600;background:var(--tint);color:var(--accent)}
+.voice-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 4%;background:white;border-bottom:1px solid #e6e7ef}
+.voice-shortcuts a{display:inline-flex;justify-content:center;align-items:center;min-height:40px;padding:8px 16px;border-radius:10px;background:var(--tint);color:var(--accent);font:bold 14px Arial,sans-serif;text-decoration:none;box-sizing:border-box}
+.voice-shortcuts a:hover,.voice-shortcuts a:focus-visible{background:var(--accent);color:white}
+main>.voice-shortcuts{margin:0 0 20px;padding:12px;border-radius:15px}
+@media(max-width:600px){.voice-shortcuts{gap:6px;padding:10px}.voice-shortcuts a{flex:1;padding:8px 4px;font-size:13px;text-align:center}}
+</style>
+<style>nav .vlink[aria-current=page]{background:var(--tint);color:var(--accent)}
+@media(max-width:820px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));white-space:normal}nav .logo{grid-column:1/-1}nav .vlink{padding:4px;gap:4px;font-size:13px;justify-content:center;text-align:center}}
+@media(max-width:520px){nav .vlink svg{display:none}}</style></head>
+<body>
+<script>
+async function confirmLogout(button) {
+    if (button.disabled || !window.confirm("Are you sure you want to log out?")) return;
+    button.disabled = true;
+    try {
+        const response = await fetch("/logout", {method:"POST"});
+        if (!response.ok) throw new Error();
+        location.replace("/login");
+    } catch (_) {
+        button.disabled = false;
+        window.alert("Unable to log out. Please try again.");
+    }
+}
+</script><nav><div class="logo"><b>∿</b>La Sirene</div><a class="vlink" href="/"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+
+<a class="vlink" href="/settings/roles" {% if section|default('') == 'roles' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 5q6 3 0 6M18 14q4 1 4 7"/></svg>Roles &amp; Access</a>
+<a class="vlink" href="/settings/appearance" {% if section|default('') == 'appearance' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M9 3v6M15 15v6"/></svg>Appearance</a>
+
+<a class="vlink" href="/#build"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M22 10v4"/></svg>Voice Agent</a><a class="vlink" href="/#knowledge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM12 5v14"/></svg>Knowledge Base</a><a class="vlink" href="/#tests"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v4H9zM8 5H5v16h14V5h-3M8 14l3 3 5-6"/></svg>Test Scenarios</a><a class="vlink" href="/#campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg>Campaigns</a><a class="vlink" href="/#sheet"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg>RSVP Sheet</a><a class="vlink" href="/#webhook"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h6v6H3zM15 9h6v6h-6zM9 12h6"/></svg>Webhook</a></nav>
+<main><header><span class="role-badge">{{ request.state.role }}</span><button id="exit">Log out</button></header>
+<h1>{{ title }}</h1><p id="msg" role="status"></p>
+{% if section=='overview' %}
+<p>Read-only summary of the current campaign</p><div class="stats">{% for name,value in metrics.items() %}<div class="settings-card">{{ name }}<b>{{ value }}</b></div>{% endfor %}</div>
+{% elif section=='roles' %}
+<section class="settings-card"><h2>Workspace permissions</h2>
+<div class="line"><strong>Super Admin</strong>All operations, account roles, webhooks and reset</div>
+<div class="line"><strong>Admin</strong>Voice agent, knowledge, tests, campaigns, calls and reports</div>
+<div class="line"><strong>User</strong>Summary counts and personal appearance</div></section>
+{% if team %}<section class="settings-card"><h2>Team members</h2><p>Changes apply on the next request. Another Super Admin can change your own role.</p>
+{% for u in team %}<form class="line"><strong>{{ u.account }}{% if u.id == member.id %} (you){% endif %}</strong>
+{% if u.id == member.id %}<span class="role-badge">{{ u.role }}</span>{% else %}
+<input type="hidden" name="id" value="{{ u.id }}"><select name="role" aria-label="Role for {{ u.account }}">{% for r in roles %}<option {% if r==u.role %}selected{% endif %}>{{ r }}</option>{% endfor %}</select><button class="save">Save</button>{% endif %}</form>{% endfor %}</section>
+{% else %}<p>Only a Super Admin can assign roles.</p>{% endif %}
+{% else %}
+<form class="settings-card"><p>Choose how the workspace looks for your account.</p>
+<fieldset><legend>Accent colour</legend>{% for t in themes %}<label><input type="radio" name="theme" value="{{ t }}" {% if member.get('theme','Violet')==t %}checked{% endif %}><i style="background:{{ ['#6943e9','#08786d','#205ec7'][loop.index0] }}"></i>{{ t }}</label>{% endfor %}</fieldset>
+<fieldset><legend>Layout density</legend>{% for d in densities %}<label><input type="radio" name="density" value="{{ d }}" {% if member.get('density','Comfortable')==d %}checked{% endif %}>{{ d }}</label>{% endfor %}</fieldset>
+<div class="preview">PREVIEW<strong>RSVP voice agent</strong>Campaign overview</div><button class="save">Save appearance</button> <button type="reset">Undo</button></form>
+{% endif %}</main>
+<script>
+const msg=document.querySelector('#msg');
+document.querySelector('#exit').onclick = event => confirmLogout(event.currentTarget);
+const palette={Violet:['#6943e9','#eeeaff','#392282'],Teal:['#08786d','#dff6f2','#11484a'],Blue:['#205ec7','#e5efff','#193979']};
+function preview(){
+ const theme=document.querySelector('[name=theme]:checked')?.value;
+ if(!theme)return;
+ ['--accent','--tint','--deep'].forEach((v,i)=>document.documentElement.style.setProperty(v,palette[theme][i]));
+ document.querySelector('.preview').style.padding=document.querySelector('[name=density]:checked').value==='Compact'?'12px':'22px';
+}
+preview();document.onchange=preview;document.onreset=()=>setTimeout(preview,0);
+if(location.hash==='#saved'){msg.textContent='Changes saved.';history.replaceState(null,'',location.pathname)}
+document.onsubmit=async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.target));
+ if(data.role&&!confirm('Change '+e.target.querySelector('strong').textContent+' to '+data.role+'?'))return;
+ try{
+ const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Vaani-Settings':'1'},body:JSON.stringify(data)});
+ if(r.status===401)return location.replace('/login');
+ if(!r.ok)throw Error((await r.json()).detail);
+ history.replaceState(null,'','#saved');location.reload()
+ }catch(err){msg.textContent=err.message;msg.scrollIntoView()}
+}
+</script></body></html>

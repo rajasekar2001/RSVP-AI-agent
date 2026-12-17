@@ -1,3 +1,4 @@
+from typing import Optional
 import os
 import re
 import logging
@@ -159,7 +160,7 @@ SARVAM_LANGUAGES = {
 SARVAM_INITIAL_LANGUAGE = setting("SARVAM_INITIAL_LANGUAGE", "English")
 SARVAM_USE_INITIAL_BOT_MESSAGE = setting("SARVAM_USE_INITIAL_BOT_MESSAGE", "true").lower() not in {"0", "false", "no"}
 
-def start_sarvam_outbound(phone: str, contact_name: str, context: dict | None = None):
+def start_sarvam_outbound(phone: str, contact_name: str, context: Optional[dict] = None):
     validate_config()
     user_phone = normalize_e164(phone)
     agent_phone = normalize_e164(SARVAM_PHONE_NUMBER)

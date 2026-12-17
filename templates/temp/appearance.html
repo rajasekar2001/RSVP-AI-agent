@@ -1,0 +1,20 @@
+{% set member=request.state.member %}
+<style>
+:root{--accent:#6943e9;--tint:#eeeaff;--deep:#392282}
+{% if member.get('theme')=='Teal' %}:root{--accent:#08786d;--tint:#dff6f2;--deep:#11484a}
+{% elif member.get('theme')=='Blue' %}:root{--accent:#205ec7;--tint:#e5efff;--deep:#193979}{% endif %}
+.vlink{display:flex;align-items:center;gap:12px;min-height:45px;padding:0 13px;color:#60657b;text-decoration:none;font:500 14px Arial;border-radius:11px;flex:none}
+.vlink svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.vlink:hover,.vlink[aria-current],.tabs .tab.active,.tabs button:hover,.tabs .contact-chip,.vbrand small,.role-badge{background:var(--tint);color:var(--accent)}
+.role-badge{font-size:12px;padding:6px 10px;border-radius:20px}
+.vbrand rect{fill:var(--accent)}
+.vhero{background:linear-gradient(110deg,#191a36,var(--deep) 60%,var(--accent))}
+.black,#buildBtn,#startCall,#sendChat,.mode-tabs button.active{background:var(--accent)}
+.vstats>div:first-child svg{color:var(--accent)}
+{% if member.get('density')=='Compact' %}
+body .panel,body .vlist,body .vstats>div,body .settings-card{padding:14px}
+body td,body th{padding:8px}body .vhero{padding:18px;margin:12px 0}body .tabs button,body .vlink{min-height:36px;height:36px}body main{padding-top:16px}
+{% endif %}
+{% if request.state.role != 'Super Admin' %}#webhookNode,#webhookBtn,#resetBtn{display:none!important}{% endif %}
+@media(max-width:600px){.top-right .role-badge{display:none}}
+</style>

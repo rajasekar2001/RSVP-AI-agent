@@ -1,0 +1,193 @@
+nohup: ignoring input
+[2026-12-03 17:08:48 +0530] [475884] [INFO] Starting gunicorn 23.0.0
+[2026-12-03 17:08:48 +0530] [475884] [INFO] Listening at: http://127.0.0.1:8000 (475884)
+[2026-12-03 17:08:48 +0530] [475884] [INFO] Using worker: uvicorn.workers.UvicornWorker
+[2026-12-03 17:08:48 +0530] [475886] [INFO] Booting worker with pid: 475886
+[2026-12-03 17:08:49 +0530] [475886] [INFO] Started server process [475886]
+[2026-12-03 17:08:49 +0530] [475886] [INFO] Waiting for application startup.
+[2026-12-03 17:08:49 +0530] [475886] [INFO] Application startup complete.
+[2026-12-03 19:35:25 +0530] [475884] [INFO] Handling signal: hup
+[2026-12-03 19:35:25 +0530] [475884] [INFO] Hang up: Master
+[2026-12-03 19:35:25 +0530] [475884] [ERROR] Worker (pid:475886) was sent SIGHUP!
+[2026-12-03 19:35:25 +0530] [476132] [INFO] Booting worker with pid: 476132
+[2026-12-03 19:35:26 +0530] [476132] [INFO] Started server process [476132]
+[2026-12-03 19:35:26 +0530] [476132] [INFO] Waiting for application startup.
+[2026-12-03 19:35:26 +0530] [476132] [INFO] Application startup complete.
+INBOUND VOICE SWITCHED to version 3
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Pratik
+Sarvam call accepted: attempt_id=b861b982-0875-4cd8-8439-6cb6ad3d49b0 app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: Tamil; greeting: "வணக்கம் Pratik! நான் சோலாப்பூர் கார்மெண்ட் உற்பத்தியாளர்கள் சங்கத்தின் (SGMA) AI உதவியாளர்"
+SARVAM ANALYTICS RECONCILED: b861b982-0875-4cd8-8439-6cb6ad3d49b0 no_answer
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Pratik
+Sarvam call accepted: attempt_id=923c30be-52c2-44c8-8396-60612b28e6fa app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: Tamil; greeting: "வணக்கம் Pratik! நான் சோலாப்பூர் கார்மெண்ட் உற்பத்தியாளர்கள் சங்கத்தின் (SGMA) AI உதவியாளர்"
+SARVAM ANALYTICS RECONCILED: 923c30be-52c2-44c8-8396-60612b28e6fa connected
+SARVAM ANALYTICS RECONCILED: 923c30be-52c2-44c8-8396-60612b28e6fa connected
+SARVAM ANALYTICS RECONCILED: 923c30be-52c2-44c8-8396-60612b28e6fa connected
+SARVAM ANALYTICS RECONCILED: 923c30be-52c2-44c8-8396-60612b28e6fa connected
+INBOUND VOICE SWITCHED to version 3
+SARVAM ANALYTICS RECONCILED: 923c30be-52c2-44c8-8396-60612b28e6fa connected
+INBOUND VOICE SWITCHED to version 3
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Pratik
+Sarvam call accepted: attempt_id=3f17e45d-338a-41fe-8880-3ac0e7ca953b app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: "Hello Pratik! I am the AI assistant of the Solapur Garment Manufacturers Association (SGMA"
+SARVAM ANALYTICS RECONCILED: 3f17e45d-338a-41fe-8880-3ac0e7ca953b connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Shivam
+Sarvam call accepted: attempt_id=1e6dea53-2840-4d73-b2e9-ee461ce32078 app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: "Hello Shivam! I am the AI assistant of the Solapur Garment Manufacturers Association (SGMA"
+SARVAM ANALYTICS RECONCILED: 1e6dea53-2840-4d73-b2e9-ee461ce32078 no_answer
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Rajesh
+Sarvam call accepted: attempt_id=63b45249-d5a8-4e10-a34a-9ff689df5390 app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: "Hello Rajesh! I am the AI assistant of the Solapur Garment Manufacturers Association (SGMA"
+SARVAM ANALYTICS RECONCILED: 63b45249-d5a8-4e10-a34a-9ff689df5390 connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Shivam
+Sarvam call accepted: attempt_id=5f4c9358-4029-4a49-98b6-5fb135d250f4 app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: "Hello Shivam! I am the AI assistant of the Solapur Garment Manufacturers Association (SGMA"
+SARVAM ANALYTICS RECONCILED: 5f4c9358-4029-4a49-98b6-5fb135d250f4 connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Vinayak
+Sarvam call accepted: attempt_id=e55a8805-7416-4e9c-9a84-b53896bc96ac app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: "Hello Vinayak! I am the AI assistant of the Solapur Garment Manufacturers Association (SGM"
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+SARVAM ANALYTICS RECONCILED: e55a8805-7416-4e9c-9a84-b53896bc96ac connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Vinayak
+Sarvam call accepted: attempt_id=f2b4b563-57b7-4e1e-9211-553464f26540 app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: "Hello Vinayak! I am the AI assistant of the Solapur Garment Manufacturers Association (SGM"
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Shivam
+Sarvam call accepted: attempt_id=f99b059e-cd34-4b7d-b0ab-57314f24a5a6 app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: English; greeting: "Hello Shivam! I am the AI assistant of the Solapur Garment Manufacturers Association (SGMA"
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f99b059e-cd34-4b7d-b0ab-57314f24a5a6 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+INBOUND VOICE SWITCHED to version 3
+SARVAM ANALYTICS RECONCILED: f2b4b563-57b7-4e1e-9211-553464f26540 connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Vinayak
+Sarvam call accepted: attempt_id=d8b6033f-ff00-4d2b-81f8-21c09b62de0c app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: Tamil; greeting: "வணக்கம் Vinayak!நான் சோலாப்பூர் கார்மெண்ட் உற்பத்தியாளர்கள் சங்கத்திலிருந்து (SGMA) பேசுகி"
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Shivam
+Sarvam call accepted: attempt_id=3433983c-7d4b-45dd-b48b-6b1bdc943363 app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: Tamil; greeting: "வணக்கம் Shivam!நான் சோலாப்பூர் கார்மெண்ட் உற்பத்தியாளர்கள் சங்கத்திலிருந்து (SGMA) பேசுகிற"
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Rajesh
+Sarvam call accepted: attempt_id=d1ab4484-26e8-4131-8cfe-7bc04d345a1a app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: Tamil; greeting: "வணக்கம் Rajesh!நான் சோலாப்பூர் கார்மெண்ட் உற்பத்தியாளர்கள் சங்கத்திலிருந்து (SGMA) பேசுகிற"
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+SARVAM ANALYTICS RECONCILED: d8b6033f-ff00-4d2b-81f8-21c09b62de0c connected
+SARVAM ANALYTICS RECONCILED: 3433983c-7d4b-45dd-b48b-6b1bdc943363 connected
+SARVAM ANALYTICS RECONCILED: d1ab4484-26e8-4131-8cfe-7bc04d345a1a connected
+Starting Sarvam RSVP call: app_id=Female-Agen-52ca3214-e6d9 version=4 voice=female speaker=agent-default contact=Raja Sekar
+Sarvam call accepted: attempt_id=2ed06902-94cd-40a7-9813-70f524cdc573 app_id=Female-Agen-52ca3214-e6d9 version=4
+Sarvam call sent: agent Female-Agen-52ca3214-e6d9 v4; variables: call_instructions, opening_message; greeting override: yes; language: Tamil; greeting: "வணக்கம் Raja Sekar!நான் சோலாப்பூர் கார்மெண்ட் உற்பத்தியாளர்கள் சங்கத்திலிருந்து (SGMA) பேச"
+SARVAM ANALYTICS RECONCILED: 2ed06902-94cd-40a7-9813-70f524cdc573 connected

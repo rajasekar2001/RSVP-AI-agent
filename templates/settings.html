@@ -1,0 +1,106 @@
+{% set member=request.state.member %}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{% set title={'appearance':'Appearance','roles':'Roles & access','overview':'Call overview'}[section] %}
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<title>{{ title }} · La Sirene</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:#191a31;font:15px/1.5 Arial,sans-serif}nav{width:224px;position:fixed;inset:0 auto 0 0;padding:26px 15px;background:white;border-right:1px solid #e5e6ee;overflow:auto}.logo{display:flex;align-items:center;gap:8px;font:bold 23px Arial;margin:0 10px 30px}.logo b{background:var(--accent);color:white;border-radius:11px;padding:7px;font-size:16px}.logo small,.vlabel{font:bold 10px Arial;letter-spacing:1px;color:var(--accent)}.vlabel{display:block;margin:30px 14px 12px;color:#737991}
+main{margin-left:224px;padding:32px 5%;max-width:1260px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:30px}h1{font-size:29px;letter-spacing:-1px;margin:0}h2{font-size:18px;margin:0 0 8px}p{color:#636a80;margin:6px 0 18px}.settings-card{border:1px solid #e4e5ef;border-radius:18px;padding:24px;background:white;margin:18px 0}.line{border-top:1px solid #ececf4;padding:14px 0;overflow-wrap:anywhere}.line strong{flex:1;min-width:140px}button,select{font:inherit;padding:10px 15px;border-radius:10px;border:1px solid #dedfe9;cursor:pointer;background:white;color:inherit}button.save{background:var(--accent);border-color:transparent;color:white}fieldset{border:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:10px}legend{font-weight:bold;margin-bottom:12px}label{border:1px solid #dedfe9;display:flex;gap:8px;align-items:center;padding:12px;border-radius:12px;cursor:pointer}label:has(:checked){background:var(--tint);border-color:var(--accent)}input{accent-color:var(--accent)}i{height:15px;width:15px;border-radius:50%}.preview{background:linear-gradient(115deg,#191a36,var(--deep),var(--accent));padding:22px;color:white;border-radius:14px;margin-bottom:22px}.preview strong{display:block;font-size:23px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.stats b{display:block;font-size:28px;color:var(--accent)}#msg{color:var(--accent);font-weight:bold}
+@media(max-width:820px){nav{position:static;display:flex;align-items:center;width:100%;white-space:nowrap;padding:10px}.logo{margin:0 12px}.vlabel{display:none}main{margin:0;padding:20px 15px}.settings-card{padding:15px}.line strong{flex-basis:100%}h1{font-size:24px}}
+</style>{% set member=request.state.member %}
+<style>
+:root{--accent:#6943e9;--tint:#eeeaff;--deep:#392282}
+{% if member.get('theme')=='Teal' %}:root{--accent:#08786d;--tint:#dff6f2;--deep:#11484a}
+{% elif member.get('theme')=='Blue' %}:root{--accent:#205ec7;--tint:#e5efff;--deep:#193979}{% endif %}
+.vlink{display:flex;align-items:center;gap:12px;min-height:45px;padding:0 13px;color:#60657b;text-decoration:none;font:500 14px Arial;border-radius:11px;flex:none}
+.vlink svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.vlink:hover,.vlink[aria-current],.tabs .tab.active,.tabs button:hover,.tabs .contact-chip,.vbrand small,.role-badge{background:var(--tint);color:var(--accent)}
+.role-badge{font-size:12px;padding:6px 10px;border-radius:20px}
+.vbrand rect{fill:var(--accent)}
+.vhero{background:linear-gradient(110deg,#191a36,var(--deep) 60%,var(--accent))}
+.black,#buildBtn,#startCall,#sendChat,.mode-tabs button.active{background:var(--accent)}
+.vstats>div:first-child svg{color:var(--accent)}
+{% if member.get('density')=='Compact' %}
+body .panel,body .vlist,body .vstats>div,body .settings-card{padding:14px}
+body td,body th{padding:8px}body .vhero{padding:18px;margin:12px 0}body .tabs button,body .vlink{min-height:36px;height:36px}body main{padding-top:16px}
+{% endif %}
+{% if request.state.role != 'Super Admin' %}#webhookNode,#webhookBtn,#resetBtn{display:none!important}{% endif %}
+@media(max-width:600px){.top-right .role-badge{display:none}}
+</style>
+
+<style>
+.tabs a.vlink{font-weight:600;background:var(--tint);color:var(--accent)}
+.voice-shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:14px 4%;background:white;border-bottom:1px solid #e6e7ef}
+.voice-shortcuts a{display:inline-flex;justify-content:center;align-items:center;min-height:40px;padding:8px 16px;border-radius:10px;background:var(--tint);color:var(--accent);font:bold 14px Arial,sans-serif;text-decoration:none;box-sizing:border-box}
+.voice-shortcuts a:hover,.voice-shortcuts a:focus-visible{background:var(--accent);color:white}
+main>.voice-shortcuts{margin:0 0 20px;padding:12px;border-radius:15px}
+@media(max-width:600px){.voice-shortcuts{gap:6px;padding:10px}.voice-shortcuts a{flex:1;padding:8px 4px;font-size:13px;text-align:center}}
+</style>
+<style>nav .vlink[aria-current=page]{background:var(--tint);color:var(--accent)}
+@media(max-width:820px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));white-space:normal}nav .logo{grid-column:1/-1}nav .vlink{padding:4px;gap:4px;font-size:13px;justify-content:center;text-align:center}}
+@media(max-width:520px){nav .vlink svg{display:none}}</style><style>.ls-brand-mark{flex:none;object-fit:contain;vertical-align:middle}.genie-pill .ls-brand-mark{width:22px;height:22px;margin-right:5px}.vbrand,.logo{white-space:nowrap}</style><style>img.ls-brand-mark{background:transparent;border:0;box-shadow:none;outline:0;padding:0}</style></head>
+<body>
+<script>
+async function confirmLogout(button) {
+    if (button.disabled || !window.confirm("Are you sure you want to log out?")) return;
+    button.disabled = true;
+    try {
+        const response = await fetch("/logout", {method:"POST"});
+        if (!response.ok) throw new Error();
+        location.replace("/login");
+    } catch (_) {
+        button.disabled = false;
+        window.alert("Unable to log out. Please try again.");
+    }
+}
+</script><nav><div class="logo"><img class="ls-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRhMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlMTY1MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYzg1MDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGcgaWQ9ImhhbGYiPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik0wIDkzIDY3IDcgOTEgMiAxMTYgMjIgNjggODQgMTExIDExOCA5MiAxNDIgNjggMTQ3WiIvPjxwYXRoIGZpbGw9IiNlZDg1MDAiIGQ9Ik0wIDkzIDI1IDg4IDkyIDE0MiA2OCAxNDdaIi8+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTIzIDg4IDkxIDIgMTE3IDIyIDY5IDg0IDExMiAxMTggOTIgMTQzWiIvPjwvZz4KPHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI2hhbGYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxMDAgMTAwKSIvPgo8L3N2Zz4K" width="36" height="36" alt="">La Sirene</div><a class="vlink" href="/"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</a>
+
+<a class="vlink" href="/settings/roles" {% if section|default('') == 'roles' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 5q6 3 0 6M18 14q4 1 4 7"/></svg>Roles &amp; Access</a>
+<a class="vlink" href="/settings/appearance" {% if section|default('') == 'appearance' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M9 3v6M15 15v6"/></svg>Appearance</a>
+
+<a class="vlink" href="/#build"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M22 10v4"/></svg>Voice Agent</a><a class="vlink" href="/#knowledge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM12 5v14"/></svg>Knowledge Base</a><a class="vlink" href="/#tests"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v4H9zM8 5H5v16h14V5h-3M8 14l3 3 5-6"/></svg>Test Scenarios</a><a class="vlink" href="/#campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg>Campaigns</a><a class="vlink" href="/#sheet"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg>RSVP Sheet</a><a class="vlink" href="/#webhook"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h6v6H3zM15 9h6v6h-6zM9 12h6"/></svg>Webhook</a></nav>
+<main><header><span class="role-badge">{{ request.state.role }}</span><button id="exit">Log out</button></header>
+<h1>{{ title }}</h1><p id="msg" role="status"></p>
+{% if section=='overview' %}
+<p>Read-only summary of the current campaign</p><div class="stats">{% for name,value in metrics.items() %}<div class="settings-card">{{ name }}<b>{{ value }}</b></div>{% endfor %}</div>
+{% elif section=='roles' %}
+<section class="settings-card"><h2>Workspace permissions</h2>
+<div class="line"><strong>Super Admin</strong>All operations, account roles, webhooks and reset</div>
+<div class="line"><strong>Admin</strong>Voice agent, knowledge, tests, campaigns, calls and reports</div>
+<div class="line"><strong>User</strong>Summary counts and personal appearance</div></section>
+{% if team %}<section class="settings-card"><h2>Team members</h2><p>Changes apply on the next request. Another Super Admin can change your own role.</p>
+{% for u in team %}<form class="line"><strong>{{ u.account }}{% if u.id == member.id %} (you){% endif %}</strong>
+{% if u.id == member.id %}<span class="role-badge">{{ u.role }}</span>{% else %}
+<input type="hidden" name="id" value="{{ u.id }}"><select name="role" aria-label="Role for {{ u.account }}">{% for r in roles %}<option {% if r==u.role %}selected{% endif %}>{{ r }}</option>{% endfor %}</select><button class="save">Save</button>{% endif %}</form>{% endfor %}</section>
+{% else %}<p>Only a Super Admin can assign roles.</p>{% endif %}
+{% else %}
+<form class="settings-card"><p>Choose how the workspace looks for your account.</p>
+<fieldset><legend>Accent colour</legend>{% for t in themes %}<label><input type="radio" name="theme" value="{{ t }}" {% if member.get('theme','Violet')==t %}checked{% endif %}><i style="background:{{ ['#6943e9','#08786d','#205ec7'][loop.index0] }}"></i>{{ t }}</label>{% endfor %}</fieldset>
+<fieldset><legend>Layout density</legend>{% for d in densities %}<label><input type="radio" name="density" value="{{ d }}" {% if member.get('density','Comfortable')==d %}checked{% endif %}>{{ d }}</label>{% endfor %}</fieldset>
+<div class="preview">PREVIEW<strong>RSVP voice agent</strong>Campaign overview</div><button class="save">Save appearance</button> <button type="reset">Undo</button></form>
+{% endif %}</main>
+<script>
+const msg=document.querySelector('#msg');
+document.querySelector('#exit').onclick = event => confirmLogout(event.currentTarget);
+const palette={Violet:['#6943e9','#eeeaff','#392282'],Teal:['#08786d','#dff6f2','#11484a'],Blue:['#205ec7','#e5efff','#193979']};
+function preview(){
+ const theme=document.querySelector('[name=theme]:checked')?.value;
+ if(!theme)return;
+ ['--accent','--tint','--deep'].forEach((v,i)=>document.documentElement.style.setProperty(v,palette[theme][i]));
+ document.querySelector('.preview').style.padding=document.querySelector('[name=density]:checked').value==='Compact'?'12px':'22px';
+}
+preview();document.onchange=preview;document.onreset=()=>setTimeout(preview,0);
+if(location.hash==='#saved'){msg.textContent='Changes saved.';history.replaceState(null,'',location.pathname)}
+document.onsubmit=async e=>{
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(e.target));
+ if(data.role&&!confirm('Change '+e.target.querySelector('strong').textContent+' to '+data.role+'?'))return;
+ try{
+ const r=await fetch(location.pathname,{method:'POST',headers:{'Content-Type':'application/json','X-Vaani-Settings':'1'},body:JSON.stringify(data)});
+ if(r.status===401)return location.replace('/login');
+ if(!r.ok)throw Error((await r.json()).detail);
+ history.replaceState(null,'','#saved');location.reload()
+ }catch(err){msg.textContent=err.message;msg.scrollIntoView()}
+}
+</script></body></html>

@@ -39,6 +39,9 @@ app = FastAPI(title="RSVP Agent — Sarvam Voice Agents", version="4.0")
 if (BASE / "static").is_dir():
     app.mount("/static", StaticFiles(directory=BASE / "static"), name="static")
 templates = Jinja2Templates(directory=str(BASE / "templates"))
+# Login / register / logout and the middleware that keeps the dashboard and /api/* behind a login (see auth.py).
+from auth import register_auth
+register_auth(app, templates)
 
 STATE_LOCK = threading.RLock()
 CALL_LAUNCH_LOCK = threading.Lock()
@@ -1113,18 +1116,18 @@ def build_inbound_context(state, contact):
 
 
 @app.get("/api/call-preview")
-async def call_preview(name: str = "Raja", direction: str = "outbound", scenario: str = "missed"):
+async def call_preview(name: str = "John Doe", direction: str = "outbound", scenario: str = "missed"):
     """Dashboard preview of exactly what is sent to Sarvam for a call."""
     state = load_state()
     if direction == "inbound":
-        fake = None if scenario == "unknown" else {"name": name or "Raja"}
+        fake = None if scenario == "unknown" else {"name": name or "John Doe"}
         if fake and scenario == "answered":
             fake.update(rsvp="Yes", guests="", status="Completed")
         elif fake and scenario == "cutoff":
             fake.update(status="Call ended", call_status="connected")
         ctx = build_inbound_context(state, fake)
     else:
-        ctx = build_real_call_context(state, {"name": name or "Raja"})
+        ctx = build_real_call_context(state, {"name": name or "John Doe"})
     return {"opening_message": ctx["opening_message"], "call_instructions": ctx["call_instructions"], "scenario": ctx.get("scenario", ""),
             "language": ctx["language"] or os.getenv("SARVAM_INITIAL_LANGUAGE", "English")}
 
@@ -1236,7 +1239,7 @@ async def contacts(file: UploadFile = File(...)):
         raise HTTPException(status_code=400, detail=str(exc))
     with STATE_LOCK:
         state = load_state()
-        added, removed = _replace_contacts(state, parsed["contacts"][:5000])
+        added, removed = _replace_contacts(state, parsed["contacts"][:20000])
         refreshed = busy = 0
         save_state(state)
         total = len(state["contacts"])
@@ -2860,8 +2863,18 @@ async def report_columns():
 
 
 
+# Call-back fix: incoming calls use the dashboard "Missed-call greeting" + "Incoming call instructions".
+import sys as _sys
+import inbound_callback_fix
+inbound_callback_fix.install(_sys.modules[__name__])
+
+
+# Register workspace settings on the existing FastAPI instance.
+import voice_access
+voice_access.install(app, templates, public_state)
+
 if __name__ == "__main__":
-    port = int(os.getenv("PORT", "5000"))
+    port = int(os.getenv("PORT", "8000"))
     print(f"Starting FastAPI RSVP Agent on http://0.0.0.0:{port}")
     print("Real calls: Sarvam Voice Agents Instant Outbound API")
     print("Sarvam webhook endpoint: /api/sarvam/webhook")
