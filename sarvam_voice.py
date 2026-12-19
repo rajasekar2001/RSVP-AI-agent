@@ -354,8 +354,16 @@ def start_sarvam_outbound(phone: str, contact_name: str, context: Optional[dict]
         "raw": data,
     }
 
+
 def set_inbound_voice_version(app_version):
-    deployment_id = os.environ["SARVAM_DEPLOYMENT_ID"].strip()
+    """Change only the version on the verified RSVP 1 inbound deployment."""
+    deployment_id = setting("SARVAM_DEPLOYMENT_ID")
+    if (not re.fullmatch(r"[A-Za-z0-9_-]+", deployment_id)
+            or deployment_id.lower().startswith("rsvp-male")):
+        raise ValueError("Set SARVAM_DEPLOYMENT_ID to the Deployment ID from RSVP 1.")
+    version = int(app_version)
+    if version < 1:
+        raise ValueError("Choose a positive agent version.")
     url = (
         "https://apps.sarvam.ai/api/app-authoring/v1"
         f"/orgs/{os.environ['SARVAM_ORG_ID']}"
@@ -363,21 +371,29 @@ def set_inbound_voice_version(app_version):
         f"/deployments/{deployment_id}"
     )
     headers = {"X-API-Key": os.environ["SARVAM_API_KEY"]}
-    version = int(app_version)
 
-    def call(method, target, body):
-        response = requests.request(
-            method, target, headers=headers, json=body, timeout=20
-        )
-        if not response.ok:
+    def call(method, **kwargs):
+        response = requests.request(method, url, headers=headers, timeout=20,
+                                    allow_redirects=False, **kwargs)
+        if not 200 <= response.status_code < 300:
             raise RuntimeError(
-                f"Sarvam {response.status_code} on {method} {body}: {response.text}"
+                f"Sarvam {method} returned HTTP {response.status_code}. "
+                "Check RSVP 1 deployment ID, workspace, permissions and agent version."
             )
         return response.json()
-    call("PUT", f"{url}/status", {"action": "pause"})
-    try:
-        result = call("PATCH", url, {"app_version": version})
-    finally:
-        call("PUT", f"{url}/status", {"action": "resume"})
-    print(f"INBOUND VOICE SWITCHED to version {version}", flush=True)
-    return result
+
+    current = call("GET")
+    name = re.sub(r"\s+", "", str(current.get("name", ""))).casefold()
+    numbers = {
+        re.sub(r"\D", "", str(number))
+        for config in current.get("connection_configs") or []
+        for number in config.get("phone_numbers") or []
+    }
+    if (current.get("deployment_id") != deployment_id or name != "rsvp1"
+            or "918064274600" not in numbers):
+        raise RuntimeError("Deployment mismatch. Select RSVP 1 with +918064274600.")
+    if current.get("status") != "active":
+        raise RuntimeError("RSVP 1 is inactive. Check its status in Sarvam.")
+    if str(current.get("app_version")) == str(version):
+        return current
+    return call("PATCH", json={"app_version": version})

@@ -394,24 +394,25 @@ def check_greeting_used(contact):
         )
 
 
-def apply_transcript_rsvp(contact):
-    """Fill RSVP/guests from the call transcript when Sarvam sent no output variables.
+GUEST_RULE = """
+Required RSVP steps, even if an earlier script closes sooner. Use the caller's chosen language.
+After a yes to attendance, ask how many ADDITIONAL guests, excluding the invitee.
+A number is not a name. Never close after a positive count alone. For one ask
+"What is your guest's name?" For more ask "What are the names of your additional guests?"
+Wait for the answer. Keep every full name already supplied. Ask for missing names one at
+a time until the number matches. Read all names back, accept corrections and confirm.
+If zero or declining, skip the names. Never guess. If they refuse, leave details incomplete
+and end politely. Record rsvp, guest_count (additional people only), guest_names (list of
+full names) when output fields are available. Do not ask again for a completed RSVP unless changing it.
+"""
 
-    Returns True when the contact was updated. Never overrides an RSVP that already came
-    from Sarvam's output variables.
-    """
+
+def apply_transcript_rsvp(contact):
+    if not contact.get("transcript"):
+        return False
     check_greeting_used(contact)
-    if contact.get("rsvp") or not contact.get("transcript"):
-        return False
-    found = extract_rsvp_from_transcript(contact["transcript"])
-    if not found["rsvp"]:
-        return False
-    contact["rsvp"] = found["rsvp"]
-    contact["guests"] = ", ".join(found["guests"]) if found["rsvp"] == "Yes" else ""
-    contact["status"] = "Completed"
-    contact["result_status"] = "RSVP read from transcript" + ("" if found["confident"] else " (please verify)")
-    contact["rsvp_source"] = "transcript"
-    return True
+    merge_call_result(contact, {})
+    return bool(contact.get("rsvp"))
 
 
 def merge_call_result(contact, variables):
@@ -425,16 +426,63 @@ def merge_call_result(contact, variables):
     if isinstance(variables, dict):
         merged.update({k: v for k, v in variables.items() if v is not None and v != ""})
     contact["sarvam_variables"] = merged
-    rsvp, guests = extract_sarvam_rsvp(merged)
-    if rsvp:
-        contact["rsvp"] = rsvp
-        contact["guests"] = ", ".join(guests) if rsvp != "No" else ""
-        contact["status"] = "Completed"
-        contact["result_status"] = "RSVP received"
-    elif not contact.get("rsvp"):
-        if not apply_transcript_rsvp(contact):
-            contact["status"] = "Call ended"
-            contact["result_status"] = "RSVP not received — awaiting extraction"
+    from rsvp_parser import extract_rsvp_from_transcript, _count, _names
+    rsvp, _ = extract_sarvam_rsvp(merged)
+    found = extract_rsvp_from_transcript(contact.get("transcript"), rsvp or contact.get("rsvp"))
+    answer = rsvp or found["rsvp"] or contact.get("rsvp")
+    if not answer:
+        contact["status"] = "Call ended"
+        contact["result_status"] = "Awaiting RSVP"
+        return
+    values = {str(k).lower(): v.get("value", v) if isinstance(v, dict) else v
+              for k, v in merged.items()}
+    count = found["guest_count"]
+    for key in ("guest_count", "additional_guest_count", "number_of_guests", "plus_one_count", "guests"):
+        value = str(values.get(key, "")).strip()
+        if key == "guests" and not re.fullmatch(r"(?:[0-9]+|one|two|three|four|five|six|seven|eight|nine|ten|none|zero)(?: guests?)?", value, re.I):
+            continue
+        parsed = _count(value)
+        if parsed is not None:
+            count = parsed
+            break
+    names = []
+    for key in ("guest_names", "guests", "plus_one_names", "plus_ones", "guest_list"):
+        raw = values.get(key)
+        if isinstance(raw, str):
+            try:
+                raw = json.loads(raw)
+            except ValueError:
+                pass
+        if isinstance(raw, dict):
+            raw = [raw] if "name" in raw else list(raw.values())
+        for item in raw if isinstance(raw, list) else [raw]:
+            if isinstance(item, dict):
+                item = item.get("name")
+            if isinstance(item, str) and item.lower().strip() not in {"n/a", "no guests", "not provided"}:
+                names.extend(_names(item))
+    names = list({n.casefold(): n for n in names}.values())
+    # A later transcript can supply names missing from the first webhook.
+    spoken = found["guests"]
+    if count and len(spoken) == count and len(names) < count:
+        names = spoken
+    elif not names:
+        names = spoken
+    elif count is None or len(names) < count:
+        names += spoken
+    if count != 0 and not names and answer == "Yes" and contact.get("rsvp") == "Yes":
+        names = normalize_guests(contact.get("guests"))
+    names = list({n.casefold(): n for n in names}.values())
+    if answer != "Yes":
+        names, count = [], 0
+    complete = answer == "No" or (answer == "Yes" and count == len(names))
+    contact.update(rsvp=answer, guests=", ".join(names),
+                   status="Completed" if complete else "Incomplete",
+                   result_status="RSVP completed" if complete else
+                   "Confirm attendance" if answer != "Yes" else
+                   "Additional guest count required" if count is None else
+                   f"Guest names collected: {len(names)} of {count}")
+    if not rsvp:
+        contact["rsvp_source"] = "transcript"
 
 
 def start_real_contact_call(contact):
@@ -899,7 +947,7 @@ def build_real_call_context(state, contact, attempt=1):
         "opening_message": opening,
         "call_instructions": "\n\n".join(x for x in (
             instructions, style, cf.gender_text(agent.get("voice_gender")),
-            cf.time_limit_text(agent.get("max_call_seconds")), rules) if x),
+            cf.time_limit_text(agent.get("max_call_seconds")), rules, GUEST_RULE) if x),
         "language": str(agent.get("voice_language", "") or ""),
         "voice_gender": str(agent.get("voice_gender", "") or ""),
         "speaker_name": _speaker_for(agent),
@@ -1026,7 +1074,7 @@ def build_inbound_like_outbound(state, contact):
         "opening_message": opening,
         "call_instructions": "\n\n".join(x for x in (
             str(agent.get("prompt", "")).strip(), fact_block, info_block, style, cf.gender_text(agent.get("voice_gender")),
-            cf.time_limit_text(agent.get("max_call_seconds")), rules) if x),
+            cf.time_limit_text(agent.get("max_call_seconds")), rules, GUEST_RULE) if x),
         "language": str(agent.get("voice_language", "") or ""),
         "known_caller": bool(contact),
         "scenario": inbound_scenario(contact),
@@ -1099,7 +1147,7 @@ def build_inbound_context(state, contact):
         "event_label": event_name,
         "event_details": event_sentence,
         "opening_message": opening,
-        "call_instructions": instructions,
+        "call_instructions": instructions + "\n" + GUEST_RULE,
         "language": str(agent.get("voice_language", "") or ""),
         "known_caller": bool(contact),
         "scenario": scenario,
@@ -1386,7 +1434,7 @@ async def session_message(request: Request):
                 contact["rsvp"] = result.get("rsvp", "")
                 contact["status"] = (
                     "Wrong person" if result.get("identity_verified") is False
-                    else "Completed"
+                    else "Completed" if result.get("rsvp") in {"Yes", "No"} else "Incomplete"
                 )
                 contact["guests"] = ", ".join(result.get("guests", []))
                 break
@@ -1707,7 +1755,7 @@ async def sarvam_webhook(request: Request):
         contact["duration"] = payload.get("duration")
         contact["interaction_id"] = payload.get("interaction_id")
         contact["failure_reason"] = payload.get("failure_reason") or ""
-        if payload.get("interaction_transcript") is not None:
+        if payload.get("interaction_transcript"):
             contact["transcript"] = payload["interaction_transcript"]
         final_vars = payload.get("final_agent_variables") or payload.get("output_agent_variables") or {}
 
@@ -1860,7 +1908,7 @@ def ensure_transcript(attempt_id: str):
             contact = find_contact_by_attempt_id(state, attempt_id)
             if contact:
                 contact["transcript"] = rows
-                if contact.get("status") in {"Call ended", "Calling"} or not contact.get("rsvp"):
+                if contact.get("rsvp_source") != "inbound call" and (contact.get("status") in {"Call ended", "Calling", "Incomplete"} or not contact.get("rsvp")):
                     apply_transcript_rsvp(contact)
                 save_state(state)
     return rows, error
@@ -1939,7 +1987,7 @@ def reconcile_pending_calls():
     outcomes = []
     # Also backfill transcripts for finished calls that have an interaction ID but no text.
     for c in state.get("contacts", []):
-        if c.get("attempt_id") and c.get("interaction_id") and not c.get("rsvp") \
+        if c.get("attempt_id") and c.get("interaction_id") and (not c.get("rsvp") or c.get("status") == "Incomplete") \
                 and c.get("status") not in {"Calling", "Starting"}:
             try:
                 ensure_transcript(str(c["attempt_id"]))
@@ -2338,7 +2386,8 @@ def agent_reply(state, message, session):
             flags=re.I,
         )
 
-        new_names = extract_guest_names(cleaned)
+        from rsvp_parser import _names
+        new_names = _names(cleaned)
 
         if not new_names:
             return respond(
@@ -2353,7 +2402,10 @@ def agent_reply(state, message, session):
             session.get("guest_names", [])
         )
 
-        names = (existing + new_names)[:expected]
+        names = existing + new_names
+        if len(names) > expected:
+            session["guest_names"] = []
+            return respond(f"Please repeat the names of all {expected} additional guests.", "guest_names")
         session["guest_names"] = names
 
         if len(names) < expected:
@@ -2506,7 +2558,7 @@ async def sarvam_call_instructions(request: Request):
 
     voice = state.get("agent", {})
     return {
-        "call_instructions": instructions,
+        "call_instructions": instructions + "\n" + GUEST_RULE,
         "language": voice.get("voice_language", ""),
         "tone": voice.get("voice_tone", "normal"),
         "speed": voice.get("voice_speed", 1.0),
@@ -2590,7 +2642,7 @@ async def export_sarvam_contacts(request: Request):
             event_label,
             event_details,
             f"Am I speaking with {name}?",
-            instructions
+            instructions + "\n" + GUEST_RULE
         ])
 
     output.seek(0)
@@ -2627,15 +2679,11 @@ def inbound_call_entry(call, state=None):
 
 def apply_inbound_result(state, call):
     """Copy the caller's RSVP onto their contact row. Output variables win over transcript reading."""
-    rsvp, guests = extract_sarvam_rsvp(call.get("sarvam_variables") or {})
-    source = "inbound call"
-    if not rsvp and call.get("transcript"):
-        found = extract_rsvp_from_transcript(call["transcript"])
-        rsvp, guests = found["rsvp"], found["guests"]
+    merge_call_result(call, call.get("sarvam_variables") or {})
+    rsvp = call.get("rsvp")
     if not rsvp:
         return False
-    call["rsvp"] = rsvp
-    call["guests"] = ", ".join(guests) if rsvp == "Yes" else ""
+    source = "inbound call"
     contact = cf.find_contact_by_phone(state, call.get("phone"))
     if not contact and cf.digits(call.get("phone")):
         # Someone not in the list called back and gave an RSVP: keep it as a new row so it shows in the table and report.
@@ -2644,8 +2692,8 @@ def apply_inbound_result(state, call):
     if contact:
         contact["rsvp"] = rsvp
         contact["guests"] = call["guests"]
-        contact["status"] = "Completed"
-        contact["result_status"] = "RSVP received on inbound call-back"
+        contact["status"] = call["status"]
+        contact["result_status"] = call["result_status"]
         contact["rsvp_source"] = source
         contact["last_inbound_at"] = call.get("start_datetime") or datetime.now().isoformat(timespec="seconds")
     return True
@@ -2674,7 +2722,7 @@ def _fallback_inbound_context():
         "opening_message": "Hello! This is the AI assistant for our upcoming event. I called you earlier but you were not able "
                            "to take the call. Are you free to talk now?",
         "call_instructions": "You are an RSVP assistant. Ask if the person is free. If yes, ask whether they will attend the "
-                             "event and how many guests they will bring. If busy, say you will call again later. Be brief.",
+                             "event and how many guests they will bring. If busy, say you will call again later. Be brief." + GUEST_RULE,
         "language": "", "known_caller": False, "scenario": "fallback",
     }
 
@@ -2796,7 +2844,7 @@ async def sarvam_inbound_webhook(request: Request):
             call["transcript"] = payload["interaction_transcript"]
         final_vars = payload.get("final_agent_variables") or payload.get("output_agent_variables") or {}
         if isinstance(final_vars, dict) and final_vars:
-            call["sarvam_variables"] = final_vars
+            call.setdefault("sarvam_variables", {}).update(final_vars)
         apply_inbound_result(state, call)
         if contact:
             contact["last_inbound_at"] = call.get("start_datetime") or datetime.now().isoformat(timespec="seconds")

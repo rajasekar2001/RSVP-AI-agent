@@ -31,7 +31,7 @@ def _save_users(users):
 
 
 def install(app, templates, public_state):
-    register_settings(app, templates)
+    register_settings(app, templates, public_state)
 
     @app.middleware("http")
     async def permissions(request: Request, call_next):
@@ -62,7 +62,7 @@ def install(app, templates, public_state):
                          "sources":len(snapshot.get("knowledge") or []),
                          "scenarios":len(snapshot.get("tests") or [])})
         else:
-            allowed = path in ("/settings/appearance","/settings/roles")
+            allowed = path in ("/settings/appearance","/settings/roles","/settings/progress")
             if role == "Admin":
                 allowed |= path == "/" or (path.startswith("/api/") and path not in ("/api/webhook","/api/reset"))
             if role != "Super Admin" and not allowed:
@@ -102,17 +102,21 @@ def change_role(uid, role, actor=None):
     return ""
 
 
-def register_settings(app, templates):
+def register_settings(app, templates, public_state):
     @app.get("/settings/{section}")
     async def settings(request: Request, section: str):
-        if section not in ("appearance", "roles"):
+        if section not in ("appearance", "roles", "progress"):
             return JSONResponse({"detail":"Unknown section"}, status_code=404)
+        contacts = public_state().get("contacts") or []
+        progress = {"completed": sum(c.get("status") == "Completed" for c in contacts), "total": len(contacts)}
+        if section == "progress":
+            return JSONResponse(progress, headers={"Cache-Control":"private, no-store"})
         me = request.state.member
         team = []
         if section == "roles" and access_role(me) == ROLES[-1]:
             team = [dict(id=u["id"], account=u.get("email") or u.get("phone"), role=access_role(u)) for u in _load_users()]
         return templates.TemplateResponse(request=request, name="settings.html",
-            context=dict(section=section, team=team, roles=ROLES, themes=THEMES, densities=DENSITIES))
+            context=dict(progress=progress, section=section, team=team, roles=ROLES, themes=THEMES, densities=DENSITIES))
 
     @app.post("/settings/{section}")
     async def update_settings(request: Request, section: str):

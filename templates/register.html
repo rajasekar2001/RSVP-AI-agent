@@ -21,7 +21,73 @@ button{width:100%;margin-top:18px;padding:12px;border:0;border-radius:9px;backgr
   .card{padding-block:20px}
   .vbrand{margin-bottom:16px}
 }
-</style><style>.ls-brand-mark{flex:none;object-fit:contain;vertical-align:middle}.genie-pill .ls-brand-mark{width:22px;height:22px;margin-right:5px}.vbrand,.logo{white-space:nowrap}</style><style>img.ls-brand-mark{background:transparent;border:0;box-shadow:none;outline:0;padding:0}</style></head><body>{% if open %}<form class="card" method="post" action="/register" autocomplete="on">
+</style><style>.ls-brand-mark{flex:none;object-fit:contain;vertical-align:middle}.genie-pill .ls-brand-mark{width:22px;height:22px;margin-right:5px}.vbrand,.logo{white-space:nowrap}</style><style>img.ls-brand-mark{background:transparent;border:0;box-shadow:none;outline:0;padding:0}</style><style id="hide-scrollbars">
+html, body, * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+</style>
+<script>
+(function(){
+ const root=document.documentElement,key='laSirene.displayMode';
+ function show(value){
+   const dark=value==='dark';
+   root.dataset.mode=dark?'dark':'light';
+   document.querySelectorAll('[data-ls-mode]').forEach(b=>{
+     if(b.dataset.lsMode==='toggle'){
+       b.title=dark?'Switch to light mode':'Switch to dark mode';
+       b.setAttribute('aria-label',b.title);
+     }else b.setAttribute('aria-pressed',String(b.dataset.lsMode===root.dataset.mode));
+   });
+ }
+ let value='light';
+ try{value=localStorage.getItem(key)}catch(e){}
+ show(value);
+ document.addEventListener('DOMContentLoaded',()=>show(root.dataset.mode));
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-ls-mode]');
+   if(!b)return;
+   show(b.dataset.lsMode==='toggle'?(root.dataset.mode==='dark'?'light':'dark'):b.dataset.lsMode);
+   try{localStorage.setItem(key,root.dataset.mode)}catch(e){}
+ });
+ window.addEventListener('storage',e=>{if(e.key===key)show(e.newValue)});
+})();
+</script>
+<style>
+body button.ls-mode{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:36px;min-height:36px;margin:0;padding:7px 10px;border:1px solid #dadeeb;border-radius:11px;background:#f5f6fb;color:#353953;font:600 14px system-ui;cursor:pointer}
+.ls-mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.ls-mode:focus-visible{outline:3px solid #967aff;outline-offset:2px}
+body button.ls-mode:hover,body button.ls-mode[aria-pressed=true]{border-color:var(--accent,#6943e9);color:var(--accent,#6943e9);background:var(--tint,#eeeaff)}
+.ls-pair{display:flex;gap:10px}
+.ls-pair button{flex:1}
+.card{position:relative}
+.card>button.ls-mode{position:absolute;right:16px;top:16px}
+html[data-mode=light] .ls-mode .sun,html[data-mode=dark] .ls-mode .moon{display:none}
+html[data-mode=dark]{color-scheme:dark;--surface:#191f2f;--soft:#242d41;--ink:#f1f4ff;--quiet:#bcc6dc;--edge:#354059;--bright:color-mix(in srgb,var(--accent,#6943e9) 38%,white);--tint:color-mix(in srgb,var(--accent,#6943e9) 26%,#171e30)!important}
+html[data-mode=dark],html[data-mode=dark] body{background:#101522!important;color:var(--ink)}
+html[data-mode=dark] body :is(nav,.tabs,header.topbar,.card,.panel,.vlist,.vstats>div,.settings-card,.modal-card,.hero-input,.suggestion,.test-agent-card,.voice-shortcuts,.genie-pill,.stats>div){background:var(--surface)!important;color:var(--ink);box-shadow:none}
+html[data-mode=dark] body :is(input,textarea,select,fieldset,th,td,tr,nav,.tabs,.panel,.card,.settings-card,.vlist,.vstats>div,.topbar,.line,.modal-card,.setup-row,.card-actions,.phone-setup,.test-agent-card,.type-row){border-color:var(--edge)!important}
+html[data-mode=dark] body :is(input:not([type=radio],[type=checkbox]),textarea,select,option,th,.mode-tabs,.phone-setup,.ghost,.upload-btn,.card-actions button,button.ls-mode,.flask,.bulb,[style*="background:#f"],[style*="background: #f"]){background:var(--soft)!important;color:var(--ink)!important;border-color:var(--edge)}
+html[data-mode=dark] body :is(.vbrand,.logo,.vstats strong,.vstats b,.card-title-btn,h1,h2,h3,legend,label,td,.modal-card .x){color:var(--ink)}
+html[data-mode=dark] body :is(.mini-transcript,.mini-transcript .a,.vstats span,.vhead span,.suggestion p,.muted,.sub,.hint,.alt,.vlabel,.top-right,.tab,.tabs .vlink,.vlink,.mode-tabs button,small,.setup-row span,[style*="color:#3"],[style*="color:#5"],[style*="color:#6"],[style*="color:#8"]){color:var(--quiet)!important}
+html[data-mode=dark] body :is(.tabs .tab.active,.tabs .tab:hover,.tabs .vlink:hover,.vlink[aria-current],.vlink:hover,.contact-chip,.role-badge,.read-note,.ls-mode[aria-pressed=true],.ls-mode:hover,.ghost:hover){color:var(--bright)!important;background:var(--tint)!important;border-color:var(--bright)}
+html[data-mode=dark] body :is(.alt a,summary,.stats b,a:not(.vlink,.logo,.vbrand,.black,.ghost)){color:var(--bright)}
+html[data-mode=dark] body :is(.black,.save,.mode-tabs button.active,#sendChat,#startCall){background:var(--accent,#6943e9);color:white!important}
+html[data-mode=dark] body .vhero button{background:white;color:#181d30}
+html[data-mode=dark] body :is(.ready,[style*="color:#0f"],[style*="color:#16"]){color:#7ee5c3!important}
+html[data-mode=dark] body .ready{background:#123932}
+html[data-mode=dark] body :is(.err,.hang,[style*="color:#dc"],[style*="color:#b9"]){color:#ffa6a6!important}
+html[data-mode=dark] body :is(.err,.hang){background:#482533}
+html[data-mode=dark] body [style*="color:#b4"]{color:#ffc279!important}
+html[data-mode=dark] ::placeholder{color:#aab6cf}
+@media(max-width:540px){body header.topbar .top-right{grid-template-columns:repeat(4,auto)}body header.topbar .role-badge{grid-column:3/-1}}
+</style>
+</head><body>{% if open %}<form class="card" method="post" action="/register" autocomplete="on"><button class="ls-mode" type="button" data-ls-mode="toggle" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
 <div class="vbrand"><img class="ls-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRhMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlMTY1MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYzg1MDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGcgaWQ9ImhhbGYiPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik0wIDkzIDY3IDcgOTEgMiAxMTYgMjIgNjggODQgMTExIDExOCA5MiAxNDIgNjggMTQ3WiIvPjxwYXRoIGZpbGw9IiNlZDg1MDAiIGQ9Ik0wIDkzIDI1IDg4IDkyIDE0MiA2OCAxNDdaIi8+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTIzIDg4IDkxIDIgMTE3IDIyIDY5IDg0IDExMiAxMTggOTIgMTQzWiIvPjwvZz4KPHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI2hhbGYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxMDAgMTAwKSIvPgo8L3N2Zz4K" width="36" height="36" alt="">La Sirene</div><h1>Register</h1><p class="sub">Give at least one: Email or Phone Number</p>
 {% if error %}<div class="err" role="alert">{{ error }}</div>{% endif %}
 <label for="email">Email</label>
@@ -35,5 +101,5 @@ button{width:100%;margin-top:18px;padding:12px;border:0;border-radius:9px;backgr
 <input id="confirm_password" name="confirm_password" type="password" required minlength="8" autocomplete="new-password">
 <button type="submit">Register</button>
 <div class="alt">Already have an account? <a href="/login">Login</a></div>
-</form>{% else %}<div class="card"><div class="vbrand"><img class="ls-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRhMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlMTY1MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYzg1MDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGcgaWQ9ImhhbGYiPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik0wIDkzIDY3IDcgOTEgMiAxMTYgMjIgNjggODQgMTExIDExOCA5MiAxNDIgNjggMTQ3WiIvPjxwYXRoIGZpbGw9IiNlZDg1MDAiIGQ9Ik0wIDkzIDI1IDg4IDkyIDE0MiA2OCAxNDdaIi8+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTIzIDg4IDkxIDIgMTE3IDIyIDY5IDg0IDExMiAxMTggOTIgMTQzWiIvPjwvZz4KPHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI2hhbGYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxMDAgMTAwKSIvPgo8L3N2Zz4K" width="36" height="36" alt="">La Sirene</div><h1>Registration closed</h1>
+</form>{% else %}<div class="card"><button class="ls-mode" type="button" data-ls-mode="toggle" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button><div class="vbrand"><img class="ls-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRhMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlMTY1MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYzg1MDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGcgaWQ9ImhhbGYiPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik0wIDkzIDY3IDcgOTEgMiAxMTYgMjIgNjggODQgMTExIDExOCA5MiAxNDIgNjggMTQ3WiIvPjxwYXRoIGZpbGw9IiNlZDg1MDAiIGQ9Ik0wIDkzIDI1IDg4IDkyIDE0MiA2OCAxNDdaIi8+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTIzIDg4IDkxIDIgMTE3IDIyIDY5IDg0IDExMiAxMTggOTIgMTQzWiIvPjwvZz4KPHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI2hhbGYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxMDAgMTAwKSIvPgo8L3N2Zz4K" width="36" height="36" alt="">La Sirene</div><h1>Registration closed</h1>
 <p class="sub">{{ error or "Ask the site owner for an account." }}</p><div class="alt"><a href="/login">Back to Login</a></div></div>{% endif %}</body></html>

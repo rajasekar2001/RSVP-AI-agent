@@ -16,7 +16,7 @@ NUMBER_WORDS = {
 }
 
 ATTEND_Q = re.compile(
-    r"(will you (be )?(attend|coming|come|join|make it)|are you (attending|coming|able to|planning)|"
+    r"(will you (?:and your family )?(?:be able to )?(?:join|attend)|will you (be )?(attend|coming|come|join|make it)|are you (attending|coming|able to|planning)|"
     r"can you (attend|come|make it|join)|confirm (if|whether) you can (attend|come|make it|join)|be attending|attending\?|confirm your (attendance|rsvp)|"
     r"coming (to|for) the)", re.I)
 GUEST_COUNT_Q = re.compile(
@@ -29,7 +29,7 @@ NO = re.compile(r"\b(no|nope|nah|not|can't|cannot|won't|unable|sorry|decline)\b"
 MAYBE = re.compile(r"\b(maybe|not sure|unsure|might|perhaps|tentative|let me check|i'll try|will try)\b", re.I)
 
 NAME_LEAD = re.compile(
-    r"^(?:(?:the\s+)?(?:first|second|third|1st|2nd|3rd)\s+guest(?:'s)?\s+(?:name\s+)?(?:is|are)\s+|"
+    r"^(?:(?:my )?(?:wife|husband|son|daughter|brother|sister)(?:.s name is| is| named)?\s+|(?:the\s+)?(?:first|second|third|1st|2nd|3rd)\s+guest(?:'s)?\s+(?:name\s+)?(?:is|are)\s+|"
     r"(?:my\s+)?(?:guests|guest|friends|friend|plus[- ]?ones?)(?:'s)?\s*(?:name\s*)?(?:is|are|names?\s+(?:is|are))?\s*|"
     r"(?:their|his|her|the)\s+names?\s+(?:is|are)\s+|"
     r"(?:it'?s|it is|this is|that is|that's|they are|they're|he is|she is|name is|names are|i am bringing|i'll bring|i will bring|bringing)\s+)",
@@ -58,7 +58,7 @@ INDIC = re.compile(r"[\u0B80-\u0BFF\u0900-\u097F]")
 
 
 def _text(row):
-    return str(row.get("en_text") or row.get("text") or row.get("content") or "").strip()
+    return str(row.get("en_text") or row.get("text") or row.get("content") or row.get("indic_text") or "").strip()
 
 
 def _is_agent(row):
@@ -89,7 +89,7 @@ def _count(answer):
     m = re.search(r"\b(\d{1,2})\b", answer)
     if m:
         return int(m.group(1))
-    if NO_ONE_IN.search(answer):
+    if re.fullmatch(r"no[.! ]*", answer.strip(), re.I) or NO_ONE_IN.search(answer):
         return 0
     if INDIC.search(answer):
         padded = answer + " "
@@ -112,11 +112,13 @@ def _count(answer):
 def _names(answer):
     text = re.sub(r"[.!?]+$", "", answer.strip())
     text = NAME_LEAD.sub("", text).strip()
-    parts = re.split(r",|\band\b|&|\bplus\b", text, flags=re.I)
+    parts = re.split(r",|;|மற்றும்|और|\band\b|&|\bplus\b", text, flags=re.I)
     names = []
     for part in parts:
         words = [w for w in re.findall(r"[A-Za-z\u0B80-\u0BFF\u0900-\u097F][A-Za-z'\u0B80-\u0BFF\u0900-\u097F.-]*", part)]
-        if not words or len(words) > 3:
+        if not words or len(words) > 5 or part.strip().lower() in {"n/a", "my wife", "my husband", "my friend", "my son", "my daughter", "wife", "husband", "maybe", "later", "not sure", "unknown"}:
+            continue
+        if any(w.lower() in (set(NUMBER_WORDS) - {"a"}) | {"guest","guests","later","unknown","pending","null","tbd","withheld","refused","na","declined","coming","attending","remember","know"} for w in words):
             continue
         if any(w.lower() in STOP_NAME_WORDS for w in words):
             continue
@@ -155,7 +157,14 @@ def _correct_name(guests, text):
     return False
 
 
-def extract_rsvp_from_transcript(transcript):
+def inline_names(text):
+    # Only accept a name list introduced by a count or a clear name cue.
+    match = re.search(r"(?:\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b(?:\s+(?:additional )?(?:guests?|people|friends?))?\s*[,.:–-]+\s*|\bnames?\s+(?:is|are)\s+)(.+)", text, re.I)
+    return _names(match.group(1)) if match else []
+
+
+def extract_rsvp_from_transcript(transcript, attendance=""):
+
     """Return {"rsvp": "Yes"|"No"|"Maybe"|"", "guests": [names], "guest_count": int|None, "confident": bool}."""
     rows = [r for r in (transcript or []) if isinstance(r, dict) and _text(r)]
     rsvp, count, guests = "", None, []
@@ -172,14 +181,19 @@ def extract_rsvp_from_transcript(transcript):
                 state = "names"
             elif guest_q and asks and rsvp and not attend:
                 state = "count"
+            elif GUEST_NAME_Q.search(text) and state in {"count", "names"} and (asks or re.search(r"tell|share|provide|please|say", text, re.I)):
+                state = "names"
             elif attend and not rsvp:
                 state = "attend"
-            elif GUEST_NAME_Q.search(text) and re.search(r"guest|friend|first|second|third|their|his|her|next", text, re.I) \
+            elif GUEST_NAME_Q.search(text) and re.search(r"guest|friend|first|second|third|their|his|her|next|remaining|other|another|last|person", text, re.I) \
                     and "?" in text:
                 state = "names"
             elif GUEST_COUNT_Q.search(text) and "?" in text:
                 state = "count"
             continue
+        # Use structured attendance if only the guest portion was transcribed.
+        if state in {"count", "names"} and not rsvp and attendance == "Yes":
+            rsvp = "Yes"
         # user turn
         if rsvp == "Yes" and guests and _correct_name(guests, text):
             continue  # "not Manithan, Manoj": the corrected name replaces the wrong one
@@ -191,6 +205,7 @@ def extract_rsvp_from_transcript(transcript):
             c = _count(text) if re.search(r"guest|friend|bring", text, re.I) else None
             if c is not None:
                 count = c
+                guests.extend(inline_names(text))
             state = None
         elif state == "count" and rsvp == "Yes":
             c = _count(text)
@@ -198,16 +213,14 @@ def extract_rsvp_from_transcript(transcript):
                 count = c
                 if c == 0:
                     guests = []
-            inline = _names(text) if re.search(r"[A-Z][a-z]+", text) and c is None else []
+            inline = inline_names(text)
             guests.extend(n for n in inline if n not in guests)
         elif state == "names" and rsvp == "Yes":
             for n in _names(text):
                 if n not in guests:
                     guests.append(n)
         # "confirm" replies ("Yes, that's correct") change nothing
-    if rsvp == "Yes" and count is not None and count > 0:
-        guests = guests[:count]
     if rsvp != "Yes":
         guests = []
-    confident = bool(rsvp) and (rsvp != "Yes" or count is not None)
+    confident = bool(rsvp) and (rsvp == "No" or (rsvp == "Yes" and count == len(guests)))
     return {"rsvp": rsvp, "guests": guests, "guest_count": count, "confident": confident}

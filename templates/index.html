@@ -65,7 +65,7 @@ main>.voice-shortcuts{margin:0 0 20px;padding:12px;border-radius:15px}
 .read-note{margin-top:20px;background:var(--tint);color:var(--accent);padding:16px;border-radius:14px;line-height:1.5}
 </style><style>.ls-brand-mark{flex:none;object-fit:contain;vertical-align:middle}.genie-pill .ls-brand-mark{width:22px;height:22px;margin-right:5px}.vbrand,.logo{white-space:nowrap}</style><style>img.ls-brand-mark{background:transparent;border:0;box-shadow:none;outline:0;padding:0}</style><style>
 #campaigns .contact-scroll{overflow-x:auto;max-width:100%;border:1px solid #e7e9f0;border-radius:12px}
-#campaigns .contact-grid{width:100%;min-width:790px;table-layout:fixed;border-collapse:collapse}
+#campaigns .contact-grid{width:100%;min-width:920px;table-layout:fixed;border-collapse:collapse}
 #campaigns .contact-grid :is(th,td){vertical-align:top;text-align:left;line-height:21px;padding:13px 14px;word-break:normal;overflow-wrap:anywhere}
 #campaigns .contact-grid th,#campaigns .contact-grid td:nth-child(2){white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
 #campaigns .contact-grid td:first-child button{margin:0;padding:0 3px;line-height:inherit;vertical-align:top}
@@ -74,7 +74,143 @@ main>.voice-shortcuts{margin:0 0 20px;padding:12px;border-radius:15px}
 #campaigns .contact-grid summary{cursor:pointer;color:var(--accent);font-weight:600}
 #campaigns .contact-grid tr:last-child td{border-bottom:none}
 {% if member.get('density')=='Compact' %}#campaigns .contact-grid :is(th,td){padding:8px 14px}{% endif %}
-</style></head>
+</style><style id="hide-scrollbars">
+html, body, * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+</style>
+<script>
+(function(){
+ const root=document.documentElement,key='laSirene.displayMode';
+ function show(value){
+   const dark=value==='dark';
+   root.dataset.mode=dark?'dark':'light';
+   document.querySelectorAll('[data-ls-mode]').forEach(b=>{
+     if(b.dataset.lsMode==='toggle'){
+       b.title=dark?'Switch to light mode':'Switch to dark mode';
+       b.setAttribute('aria-label',b.title);
+     }else b.setAttribute('aria-pressed',String(b.dataset.lsMode===root.dataset.mode));
+   });
+ }
+ let value='light';
+ try{value=localStorage.getItem(key)}catch(e){}
+ show(value);
+ document.addEventListener('DOMContentLoaded',()=>show(root.dataset.mode));
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-ls-mode]');
+   if(!b)return;
+   show(b.dataset.lsMode==='toggle'?(root.dataset.mode==='dark'?'light':'dark'):b.dataset.lsMode);
+   try{localStorage.setItem(key,root.dataset.mode)}catch(e){}
+ });
+ window.addEventListener('storage',e=>{if(e.key===key)show(e.newValue)});
+})();
+</script>
+<style>
+body button.ls-mode{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:36px;min-height:36px;margin:0;padding:7px 10px;border:1px solid #dadeeb;border-radius:11px;background:#f5f6fb;color:#353953;font:600 14px system-ui;cursor:pointer}
+.ls-mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.ls-mode:focus-visible{outline:3px solid #967aff;outline-offset:2px}
+body button.ls-mode:hover,body button.ls-mode[aria-pressed=true]{border-color:var(--accent,#6943e9);color:var(--accent,#6943e9);background:var(--tint,#eeeaff)}
+.ls-pair{display:flex;gap:10px}
+#appearance .ls-pair{justify-content:flex-start;gap:8px}
+#appearance .ls-pair button.ls-mode{flex:0 0 auto;width:auto;min-width:84px;min-height:34px;padding:6px 12px;gap:6px;font-size:13px;border-radius:9px}
+#appearance .ls-pair button.ls-mode svg{width:16px;height:16px}
+.card{position:relative}
+.card>button.ls-mode{position:absolute;right:16px;top:16px}
+html[data-mode=light] .ls-mode .sun,html[data-mode=dark] .ls-mode .moon{display:none}
+html[data-mode=dark]{color-scheme:dark;--surface:#191f2f;--soft:#242d41;--ink:#f1f4ff;--quiet:#bcc6dc;--edge:#354059;--bright:color-mix(in srgb,var(--accent,#6943e9) 38%,white);--tint:color-mix(in srgb,var(--accent,#6943e9) 26%,#171e30)!important}
+html[data-mode=dark],html[data-mode=dark] body{background:#101522!important;color:var(--ink)}
+html[data-mode=dark] body :is(nav,.tabs,header.topbar,.card,.panel,.vlist,.vstats>div,.settings-card,.modal-card,.hero-input,.suggestion,.test-agent-card,.voice-shortcuts,.genie-pill,.stats>div){background:var(--surface)!important;color:var(--ink);box-shadow:none}
+html[data-mode=dark] body :is(input,textarea,select,fieldset,th,td,tr,nav,.tabs,.panel,.card,.settings-card,.vlist,.vstats>div,.topbar,.line,.modal-card,.setup-row,.card-actions,.phone-setup,.test-agent-card,.type-row){border-color:var(--edge)!important}
+html[data-mode=dark] body :is(input:not([type=radio],[type=checkbox]),textarea,select,option,th,.mode-tabs,.phone-setup,.ghost,.upload-btn,.card-actions button,button.ls-mode,.flask,.bulb,[style*="background:#f"],[style*="background: #f"]){background:var(--soft)!important;color:var(--ink)!important;border-color:var(--edge)}
+html[data-mode=dark] body :is(.vbrand,.logo,.vstats strong,.vstats b,.card-title-btn,h1,h2,h3,legend,label,td,.modal-card .x){color:var(--ink)}
+html[data-mode=dark] body :is(.mini-transcript,.mini-transcript .a,.vstats span,.vhead span,.suggestion p,.muted,.sub,.hint,.alt,.vlabel,.top-right,.tab,.tabs .vlink,.vlink,.mode-tabs button,small,.setup-row span,[style*="color:#3"],[style*="color:#5"],[style*="color:#6"],[style*="color:#8"]){color:var(--quiet)!important}
+html[data-mode=dark] body :is(.tabs .tab.active,.tabs .tab:hover,.tabs .vlink:hover,.vlink[aria-current],.vlink:hover,.contact-chip,.role-badge,.read-note,.ls-mode[aria-pressed=true],.ls-mode:hover,.ghost:hover){color:var(--bright)!important;background:var(--tint)!important;border-color:var(--bright)}
+html[data-mode=dark] body :is(.alt a,summary,.stats b,a:not(.vlink,.logo,.vbrand,.black,.ghost)){color:var(--bright)}
+html[data-mode=dark] body :is(.black,.save,.mode-tabs button.active,#sendChat,#startCall){background:var(--accent,#6943e9);color:white!important}
+html[data-mode=dark] body .vhero button{background:white;color:#181d30}
+html[data-mode=dark] body :is(.ready,[style*="color:#0f"],[style*="color:#16"]){color:#7ee5c3!important}
+html[data-mode=dark] body .ready{background:#123932}
+html[data-mode=dark] body :is(.err,.hang,[style*="color:#dc"],[style*="color:#b9"]){color:#ffa6a6!important}
+html[data-mode=dark] body :is(.err,.hang){background:#482533}
+html[data-mode=dark] body [style*="color:#b4"]{color:#ffc279!important}
+html[data-mode=dark] ::placeholder{color:#aab6cf}
+@media(max-width:540px){body header.topbar .top-right{grid-template-columns:repeat(4,auto)}body header.topbar .role-badge{grid-column:3/-1}}
+</style>
+<style></style>
+<style id="ls-dashboard-spacing">
+:root{--ls-side:clamp(16px,2vw,24px);--ls-top:18px;--ls-gap:12px}
+{% if member.get('density')=='Compact' %}
+:root{--ls-side:14px;--ls-top:14px;--ls-gap:10px}
+{% endif %}
+@media(max-width:600px){
+ :root{--ls-side:14px;--ls-top:15px;--ls-gap:12px}
+}
+body .modal-card{box-sizing:border-box;padding:var(--ls-top) var(--ls-side)}
+body .modal-card>h2:first-of-type{margin-top:0;padding-right:30px;overflow-wrap:anywhere}
+
+#studio .workspace > .panel,#studio .vlist,#studio .vstats>div,
+#studio .test-agent-card,#studio .vhero,#studio .phone-setup,#studio .suggestion,#studio .dropzone,#studio .knowledge-item,#studio .recordings-section{
+ box-sizing:border-box;min-width:0;padding:var(--ls-top) var(--ls-side)!important
+}
+#studio .panel:not(#overview)>h2:first-child,#studio .recordings-section>h3:first-child{margin-top:0}
+#studio .section-title,#studio .vhead{align-items:center;flex-wrap:wrap;gap:var(--ls-gap)}
+#studio .section-title>div,#studio .vhead>div,#studio .build-grid>div{min-width:0;max-width:100%}
+#campaigns .section-title>div:last-child{flex-wrap:wrap;align-items:center}
+#campaigns .section-title select{min-height:36px;max-width:100%}
+#studio .vlist>.vhead{margin-bottom:var(--ls-gap)}
+
+/* Pad the whole panel once, so every child shares the title's edges. */
+#studio #overview > .vhead:first-child{padding:0;margin:0}
+#studio #overview > .vhero{margin:var(--ls-top) 0}
+#studio #overview > .vstats{gap:var(--ls-gap);margin:0 0 var(--ls-top)}
+#studio #overview > .vlist{margin:0}
+#studio .vlist .table-wrap{margin-top:0}
+#studio .workspace .section-title{margin:0 0 var(--ls-top)}
+#studio .build-grid{gap:var(--ls-top)}
+#studio .build-grid>div:first-child{padding-right:0}
+#studio .campaign-tools,#studio .card-head,#studio .knowledge-item,#studio .setup-row{
+ flex-wrap:wrap;align-items:center;gap:var(--ls-gap);overflow-wrap:anywhere
+}
+#studio .setup-row,#studio .test-row{padding:var(--ls-gap) 0}
+#studio .test-row>*{min-width:0;overflow-wrap:anywhere}
+#studio .recordings-section{margin-top:var(--ls-top)!important}
+#studio .dropzone{text-align:center}
+#studio .vlist,#studio .recordings-section,#studio .table-wrap{max-width:100%}
+@media(max-width:600px){
+ #studio .test-row{grid-template-columns:32px minmax(0,1fr);gap:var(--ls-gap)}
+ #studio .campaign-tools>*{max-width:100%}
+ #studio .vstats span{flex-wrap:wrap;gap:6px}
+}
+</style>
+<style>
+.tabs .ls-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#studio .ls-settings{font:15px/1.5 Arial,sans-serif}
+.ls-settings h1{margin:0;font-size:clamp(24px,3vw,29px);letter-spacing:-1px}
+.ls-settings h2{font-size:19px;margin:0 0 10px}
+.ls-settings .settings-card{margin-top:var(--ls-top);padding:var(--ls-top) var(--ls-side);border:1px solid var(--edge,#e0e4ef);border-radius:16px}
+.ls-settings .line{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--edge,#e0e4ef)}
+.ls-settings .line strong{margin-right:auto;overflow-wrap:anywhere;min-width:0}
+.ls-settings p{color:var(--quiet,#586078);margin:0 0 14px}
+.ls-settings fieldset{margin:0 0 20px;padding:0;border:0;min-width:0}
+.ls-settings legend{font-weight:700;margin:0 0 8px}
+.ls-settings label{display:inline-flex;gap:8px;align-items:center;padding:10px;margin:4px 6px 4px 0;border:1px solid var(--edge,#d9dfef);border-radius:12px;cursor:pointer}
+.ls-settings input[type=radio]{width:auto;margin:0;accent-color:var(--accent)}
+.ls-settings label:has(:checked){background:var(--tint);border-color:var(--accent)}
+.ls-settings label i{width:14px;height:14px;border-radius:50%}
+.ls-settings .preview{background:linear-gradient(115deg,#191a36,var(--deep),var(--accent));padding:20px;color:white;border-radius:14px;margin-bottom:18px}
+.ls-settings .preview strong{display:block;font-size:22px}
+.ls-settings .ls-pair{flex-wrap:wrap;margin-bottom:6px}
+.ls-settings :is(.save,button[type=reset],select){padding:10px 14px;border:1px solid var(--edge,#d9dfef);border-radius:10px;font:inherit;cursor:pointer;max-width:100%;background:var(--soft,white);color:var(--ink,#151827)}
+.ls-settings button.save{background:var(--accent);color:white;border-color:transparent}
+.ls-settings button[type=reset]:hover{background:var(--tint)}
+.ls-settings [role=status]:not(:empty){margin:12px 0;color:var(--bright,var(--accent))}
+</style><style>header.topbar .top-right{margin-inline-start:auto}</style></head>
 <body>
 <script>
 async function confirmLogout(button) {
@@ -94,18 +230,79 @@ async function confirmLogout(button) {
 <div class="orb orb1"></div><div class="orb orb2"></div>
 <nav class="tabs"><div class="vbrand"><img class="ls-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRhMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlMTY1MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYzg1MDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGcgaWQ9ImhhbGYiPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik0wIDkzIDY3IDcgOTEgMiAxMTYgMjIgNjggODQgMTExIDExOCA5MiAxNDIgNjggMTQ3WiIvPjxwYXRoIGZpbGw9IiNlZDg1MDAiIGQ9Ik0wIDkzIDI1IDg4IDkyIDE0MiA2OCAxNDdaIi8+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTIzIDg4IDkxIDIgMTE3IDIyIDY5IDg0IDExMiAxMTggOTIgMTQzWiIvPjwvZz4KPHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI2hhbGYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxMDAgMTAwKSIvPgo8L3N2Zz4K" width="36" height="36" alt="">La Sirene</div><small class="vlabel">WORKSPACE</small><button type="button" class="tab active"  data-tab="overview"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</button>
 
-<a class="vlink" href="/settings/roles" {% if section|default('') == 'roles' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 5q6 3 0 6M18 14q4 1 4 7"/></svg>Roles &amp; Access</a>
-<a class="vlink" href="/settings/appearance" {% if section|default('') == 'appearance' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M9 3v6M15 15v6"/></svg>Appearance</a>
+<button type="button" class="tab ls-nav" data-tab="roles"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 5q6 3 0 6M18 14q4 1 4 7"/></svg>Roles &amp; Access</button>
+<button type="button" class="tab ls-nav" data-tab="appearance"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M9 3v6M15 15v6"/></svg>Appearance</button>
 
-<button type="button" class="tab"  data-tab="build"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M22 10v4"/></svg>Voice Agent</button><button type="button" class="tab"  data-tab="knowledge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM12 5v14"/></svg>Knowledge Base</button><button type="button" class="tab"  data-tab="tests"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v4H9zM8 5H5v16h14V5h-3M8 14l3 3 5-6"/></svg>Test Scenarios</button><button type="button" class="tab"  data-tab="campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg>Campaigns</button><button type="button" class="node" id="rsvpSheetNode" data-tab="campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg>RSVP Sheet</button><button type="button" class="node" id="webhookNode" ><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h6v6H3zM15 9h6v6h-6zM9 12h6"/></svg>Webhook</button><span class="contact-chip"><b id="contactsTop">{% if reader %}{{ metrics["Contacts"] }}{% endif %}</b> contacts</span></nav><header class="topbar">
-  <b id="vtitle">Call overview</b>
-  <div class="top-right"><span id="contactCount">{{ metrics["Contacts"] if reader else state.contacts|length }} contacts</span>{% if not reader %}<button id="reportBtn" class="ghost small">⬇ Report</button><button id="resetBtn" class="ghost small">Reset</button>{% endif %}<button id="logoutBtn" class="ghost small">Logout</button><span class="role-badge">{{ request.state.role }}</span></div>
+<button type="button" class="tab"  data-tab="build"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M22 10v4"/></svg>Voice Agent</button><button type="button" class="tab"  data-tab="knowledge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM12 5v14"/></svg>Knowledge Base</button><button type="button" class="tab"  data-tab="tests"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v4H9zM8 5H5v16h14V5h-3M8 14l3 3 5-6"/></svg>Test Scenarios</button><button type="button" class="tab"  data-tab="campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg>Campaigns</button><button type="button" class="node" id="rsvpSheetNode" data-tab="campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg>RSVP Sheet</button><button type="button" class="node" id="webhookNode" ><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h6v6H3zM15 9h6v6h-6zM9 12h6"/></svg>Webhook</button><span class="contact-chip"><b id="contactsTop">{% if reader %}{{ metrics["Contacts"] }}{% endif %}</b> contacts</span></nav><style>
+header.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:20;height:auto;min-height:70px;margin:0;background:white;padding:10px 4%;border-bottom:1px solid #ececf1;font:14px Arial,sans-serif;color:#191a31}
+header.topbar .top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#62636a}
+header.topbar .ghost{background:#f3f3f5;color:#555;border:0;border-radius:10px;padding:8px 13px;font:13px Arial,sans-serif;cursor:pointer}
+header.topbar .ghost:hover{background:var(--tint);color:var(--accent)}
+header.topbar .role-badge{display:inline-block;white-space:nowrap;line-height:18px}
+#contactCount{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:970px){header.topbar{min-height:56px;padding:9px 3%}header.topbar #vtitle{display:none}header.topbar .top-right{gap:7px;width:100%;justify-content:space-between}}
+@media(max-width:540px){header.topbar .top-right{display:grid;grid-template-columns:repeat(3,1fr)}#contactCount{grid-column:1/3}header.topbar .role-badge{grid-row:1;grid-column:3;justify-self:end}}
+</style>
+{% set account_role=request.state.role %}
+<header class="topbar">
+<div class="top-right"><button class="ls-mode" type="button" data-ls-mode="toggle" aria-label="Switch to dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg></button>
+<span id="contactCount" aria-live="polite">{% if progress is defined %}{{ progress.completed }}/{{ progress.total }}{% elif metrics is defined %}{{ metrics["Completed"] }}/{{ metrics["Contacts"] }}{% elif state is defined and state.contacts is defined %}{{ state.contacts|selectattr("status","equalto","Completed")|list|length }}/{{ state.contacts|length }}{% else %}—{% endif %} completed</span>
+{% if account_role in ['Admin','Super Admin'] %}<button type="button" id="reportBtn" class="ghost small">⬇ Report</button>{% endif %}
+{% if account_role=='Super Admin' %}<button type="button" id="resetBtn" class="ghost small">Reset</button>{% endif %}
+<button type="button" id="logoutBtn" class="ghost small">Logout</button>
+<span class="role-badge">{{ account_role }}</span></div>
 </header>
+<script>
+(()=>{
+ let busy=false;
+ async function syncCount(){
+  if(busy||document.hidden)return;
+  busy=true;
+  try{
+    const r=await fetch('/settings/progress',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+    if(r.status===401){location.replace('/login');return}
+    if(r.ok){const d=await r.json();document.getElementById('contactCount').textContent=d.completed+'/'+d.total+' completed'}
+  }catch(_){}finally{busy=false}
+ }
+ {% if progress is defined or state is defined or metrics is defined %}
+ setInterval(syncCount,15000);
+ document.addEventListener('visibilitychange',syncCount);
+ window.addEventListener('campaign-reset',syncCount);
+ {% else %}
+ syncCount();
+ {% endif %}
+})();
+</script>
 
 
 <main>
 <section id="studio" class="studio visible">
   <div class="workspace">
+{% set themes=['Violet','Teal','Blue'] %}{% set densities=['Comfortable','Compact'] %}
+{% set roles=['User','Admin','Super Admin'] %}
+<section id="roles" class="panel ls-settings"><h1>Roles &amp; Access</h1>
+<div role="status"></div>
+<section class="settings-card"><h2>Workspace permissions</h2>
+<div class="line"><strong>Super Admin</strong>All operations, account roles, webhooks and reset</div>
+<div class="line"><strong>Admin</strong>Voice agent, knowledge, tests, campaigns, calls and reports</div>
+<div class="line"><strong>User</strong>Summary counts and personal appearance</div></section>
+{% if request.state.role=='Super Admin' %}
+<div id="lsTeam">
+{% set team=request.state.dashboard_team|default([]) %}
+{% if team %}<section class="settings-card"><h2>Team members</h2><p>Changes apply on the next request. Another Super Admin can change your own role.</p>
+{% for u in team %}<form class="line"><strong>{{ u.account|e }}{% if u.id == member.id %} (you){% endif %}</strong>
+{% if u.id == member.id %}<span class="role-badge">{{ u.role }}</span>{% else %}
+<input type="hidden" name="id" value="{{ u.id|e }}"><select name="role" aria-label="Role for {{ u.account|e }}">{% for r in roles %}<option {% if r==u.role %}selected{% endif %}>{{ r }}</option>{% endfor %}</select><button class="save">Save</button>{% endif %}</form>{% endfor %}</section>
+{% else %}<p>Loading team members…</p>{% endif %}
+</div>
+{% else %}<p>Only a Super Admin can assign roles.</p>{% endif %}
+</section>
+<section id="appearance" class="panel ls-settings"><h1>Appearance</h1><div role="status"></div>
+<form class="settings-card"><p>Choose how the workspace looks for your account.</p>
+<fieldset><legend>Display mode</legend><div class="ls-pair"><button class="ls-mode" type="button" data-ls-mode="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</button><button class="ls-mode" type="button" data-ls-mode="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>Dark</button></div><small>Saved automatically in this browser.</small></fieldset><fieldset><legend>Accent colour</legend>{% for t in themes %}<label><input type="radio" name="theme" value="{{ t }}" {% if member.get('theme','Violet')==t %}checked{% endif %}><i style="background:{{ ['#6943e9','#08786d','#205ec7'][loop.index0] }}"></i>{{ t }}</label>{% endfor %}</fieldset>
+<fieldset><legend>Layout density</legend>{% for d in densities %}<label><input type="radio" name="density" value="{{ d }}" {% if member.get('density','Comfortable')==d %}checked{% endif %}>{{ d }}</label>{% endfor %}</fieldset>
+<div class="preview">PREVIEW<strong>RSVP voice agent</strong>Campaign overview</div><button class="save">Save appearance</button> <button type="reset">Undo</button></form>
+</section>
     <section class="panel active" id="overview">
 <div class="vhead"><div><h1>Call overview</h1><span>RSVP activity across your current contact list</span></div>{% if reader %}<span class="role-badge">Read-only</span>{% else %}<button class="black" data-tab="build" onclick="setTimeout(()=>document.getElementById('testAgentCard').scrollIntoView({block:'center'}),60)">Test agent →</button>{% endif %}</div>
 <div class="vhero"><svg class="vwave" viewBox="0 0 600 230" preserveAspectRatio="none" aria-hidden="true"><path d="M0 116 C130 20 140 330 285 110 S420 275 620 65" stroke="hsl(185.0 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 24 140 324 285 109 S420 270 620 67" stroke="hsl(187.3 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 28 140 318 285 108 S420 265 620 69" stroke="hsl(189.6 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 32 140 312 285 107 S420 260 620 71" stroke="hsl(191.9 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 36 140 306 285 106 S420 255 620 73" stroke="hsl(194.2 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 40 140 300 285 105 S420 250 620 75" stroke="hsl(196.5 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 44 140 294 285 104 S420 245 620 77" stroke="hsl(198.8 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 48 140 288 285 103 S420 240 620 79" stroke="hsl(201.1 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 52 140 282 285 102 S420 235 620 81" stroke="hsl(203.4 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 56 140 276 285 101 S420 230 620 83" stroke="hsl(205.7 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 60 140 270 285 100 S420 225 620 85" stroke="hsl(208.0 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 64 140 264 285 99 S420 220 620 87" stroke="hsl(210.3 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 68 140 258 285 98 S420 215 620 89" stroke="hsl(212.6 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 72 140 252 285 97 S420 210 620 91" stroke="hsl(214.9 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 76 140 246 285 96 S420 205 620 93" stroke="hsl(217.2 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 80 140 240 285 95 S420 200 620 95" stroke="hsl(219.5 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 84 140 234 285 94 S420 195 620 97" stroke="hsl(221.8 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 88 140 228 285 93 S420 190 620 99" stroke="hsl(224.1 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 92 140 222 285 92 S420 185 620 101" stroke="hsl(226.4 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 96 140 216 285 91 S420 180 620 103" stroke="hsl(228.7 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 100 140 210 285 90 S420 175 620 105" stroke="hsl(231.0 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 104 140 204 285 89 S420 170 620 107" stroke="hsl(233.3 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 108 140 198 285 88 S420 165 620 109" stroke="hsl(235.6 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 112 140 192 285 87 S420 160 620 111" stroke="hsl(237.9 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 116 140 186 285 86 S420 155 620 113" stroke="hsl(240.2 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 120 140 180 285 85 S420 150 620 115" stroke="hsl(242.5 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 124 140 174 285 84 S420 145 620 117" stroke="hsl(244.8 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 128 140 168 285 83 S420 140 620 119" stroke="hsl(247.1 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 132 140 162 285 82 S420 135 620 121" stroke="hsl(249.39999999999998 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 136 140 156 285 81 S420 130 620 123" stroke="hsl(251.7 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 140 140 150 285 80 S420 125 620 125" stroke="hsl(254.0 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 144 140 144 285 79 S420 120 620 127" stroke="hsl(256.3 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 148 140 138 285 78 S420 115 620 129" stroke="hsl(258.6 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 152 140 132 285 77 S420 110 620 131" stroke="hsl(260.9 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 156 140 126 285 76 S420 105 620 133" stroke="hsl(263.2 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 160 140 120 285 75 S420 100 620 135" stroke="hsl(265.5 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 164 140 114 285 74 S420 95 620 137" stroke="hsl(267.8 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 168 140 108 285 73 S420 90 620 139" stroke="hsl(270.1 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 172 140 102 285 72 S420 85 620 141" stroke="hsl(272.4 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 176 140 96 285 71 S420 80 620 143" stroke="hsl(274.7 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 180 140 90 285 70 S420 75 620 145" stroke="hsl(277.0 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 184 140 84 285 69 S420 70 620 147" stroke="hsl(279.3 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 188 140 78 285 68 S420 65 620 149" stroke="hsl(281.6 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 192 140 72 285 67 S420 60 620 151" stroke="hsl(283.9 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 196 140 66 285 66 S420 55 620 153" stroke="hsl(286.2 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 200 140 60 285 65 S420 50 620 155" stroke="hsl(288.5 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 204 140 54 285 64 S420 45 620 157" stroke="hsl(290.8 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 208 140 48 285 63 S420 40 620 159" stroke="hsl(293.1 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 212 140 42 285 62 S420 35 620 161" stroke="hsl(295.4 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 216 140 36 285 61 S420 30 620 163" stroke="hsl(297.7 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 220 140 30 285 60 S420 25 620 165" stroke="hsl(300.0 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 224 140 24 285 59 S420 20 620 167" stroke="hsl(302.3 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 228 140 18 285 58 S420 15 620 169" stroke="hsl(304.6 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 232 140 12 285 57 S420 10 620 171" stroke="hsl(306.9 100% 82%)" stroke-opacity=".49" fill="none"/><path d="M0 116 C130 236 140 6 285 56 S420 5 620 173" stroke="hsl(309.2 100% 82%)" stroke-opacity=".49" fill="none"/></svg><div><small>◉　SARVAM VOICE AGENTS</small><h2 id="vname">RSVP voice agent</h2><p id="vsummary">{% if reader %}{{ sources }} knowledge sources · {{ scenarios }} test scenarios{% endif %}</p><button data-tab="build">{{ 'View agent' if reader else 'Manage agent' }}　→</button></div></div><div class="vstats"><div><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg> Contacts</span><strong id="vk0">{{ metrics["Contacts"] if reader else 0 }}</strong></div><div><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v4H9zM8 5H5v16h14V5h-3M8 14l3 3 5-6"/></svg> Completed</span><strong id="vk1">{{ metrics["Completed"] if reader else 0 }}</strong></div><div><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M22 10v4"/></svg> RSVP yes</span><strong id="vk2">{{ metrics["RSVP yes"] if reader else 0 }}</strong></div><div><span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg> RSVP no</span><strong id="vk3">{{ metrics["RSVP no"] if reader else 0 }}</strong></div></div>
@@ -123,7 +320,6 @@ function selectPanel(key){
  if(!dest?.classList.contains('panel'))return;
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p===dest));
  menuButtons.forEach(b=>b.classList.toggle('active',b.dataset.tab===key));
- document.getElementById('vtitle').textContent=dest.querySelector('h1,h2').textContent;
  window.scrollTo(0,0);
 }
 document.getElementById('rsvpSheetNode').dataset.tab='sheet';
@@ -289,7 +485,7 @@ selectPanel(location.hash.slice(1)||'overview');
       <div class="section-title"><div><small>OUTBOUND</small><h2>RSVP campaign</h2><small style="display:block;margin-top:4px">Sarvam Voice Agents for real calls</small></div><div style="display:flex;gap:8px"><button id="runDemoCampaign" class="ghost">▶ Browser Demo</button><select id="concurrentCalls" title="How many calls run at the same time" style="border:1px solid #e0e0e6;border-radius:999px;padding:0 12px;font:600 13px inherit;background:#fff;color:#333"><option value="10">10 calls at a time</option><option value="20">20 calls at a time</option><option value="30">30 calls at a time</option><option value="40">40 calls at a time</option><option value="50">50 calls at a time</option></select><button id="runCampaign" class="black">☎ Real Campaign</button></div></div>
       <div class="campaign-tools"><label class="upload-btn">＋ Import file<input type="file" id="contactsFile"></label><button id="webhookBtn" class="ghost">⌁ Configure webhook</button><button id="addContactBtn" class="black">＋ Add</button></div>
       <p class="muted">Import any contact file (CSV, Excel .xlsx/.xls, ODS, Google Sheets download, JSON, Word, PDF, vCard, TXT) with a name and a phone column, or use <b>＋ Add</b> to type one in. New numbers are added to the list; numbers already in it are skipped. A 10-digit number gets +91. Browser Demo runs locally. Real Campaign uses Sarvam Voice Agents. Configure a committed Sarvam agent, telephony connection, outbound phone number, workspace API key, and this app’s public HTTPS URL.</p><p id="sarvamStatus" class="muted">Checking Sarvam configuration…</p>
-      <div class="table-wrap contact-scroll" tabindex="0" role="region" aria-label="Campaign contacts"><table class="contact-grid"><colgroup><col style="width:19%"><col style="width:170px"><col><col style="width:128px"><col style="width:94px"></colgroup><thead><tr><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Status</th><th scope="col">RSVP</th><th scope="col">Guests</th></tr></thead><tbody id="contactsBody"></tbody></table></div><p id="rowCapNote" class="muted"></p>
+      <div class="table-wrap contact-scroll" tabindex="0" role="region" aria-label="Campaign contacts"><table class="contact-grid"><colgroup><col style="width:19%"><col style="width:170px"><col><col style="width:158px"><col style="width:18%"></colgroup><thead><tr><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Status</th><th scope="col">RSVP</th><th scope="col">Guests</th></tr></thead><tbody id="contactsBody"></tbody></table></div><p id="rowCapNote" class="muted"></p>
       <section class="recordings-section" style="margin-top:28px;border:1px solid #e5e7eb;border-radius:18px;padding:20px">
         <h3>Call Recordings &amp; Transcripts</h3>
         <p class="muted">Protected access. Recordings are fetched from Sarvam for connected calls; transcripts come from the completion webhook.</p>
@@ -559,7 +755,6 @@ if ("speechSynthesis" in window) {
 
 function showTab(id) {
     const current = document.querySelector('.tab[data-tab="'+id+'"]');
-    if(current) document.getElementById('vtitle').textContent=current.textContent;
     window.scrollTo(0,0);
     $$(".tab,.node[data-tab]").forEach(el => {
         el.classList.toggle("active", el.dataset.tab === id);
@@ -583,6 +778,10 @@ function visibleContacts(all) {
     return live.concat(rest).slice(0, MAX_ROWS);
 }
 
+function rsvpLabel(c) {
+    if (!c.rsvp) return "";
+    return ["Completed","Incomplete"].includes(c.status) ? c.status + " · " + c.rsvp : c.rsvp;
+}
 function render() {
     const contacts = Array.isArray(state.contacts) ? state.contacts : [];
     const tests = Array.isArray(state.tests) ? state.tests : [];
@@ -591,7 +790,7 @@ function render() {
     document.getElementById("vname").textContent = state.agent?.ai_name || "RSVP voice agent";
     document.getElementById("vsummary").textContent = knowledge.length+" knowledge sources  ·  "+tests.length+" test scenarios";
     [contacts.length,completed,...["yes","no"].map(x=>contacts.filter(c=>String(c.rsvp).toLowerCase()===x).length)].forEach((v,i)=>document.getElementById("vk"+i).textContent=v);
-    document.getElementById("vrows").innerHTML=contacts.slice(0,6).map(c=>"<tr>"+[c.name,c.status,c.rsvp,c.guests].map(x=>"<td>"+escapeHtml(String(x||"—"))+"</td>").join("")+"</tr>").join("")||'<tr><td colspan="4">No contacts yet. Open Campaigns to import your guest list.</td></tr>';
+    document.getElementById("vrows").innerHTML=contacts.slice(0,6).map(c=>"<tr>"+[c.name,c.status,rsvpLabel(c),c.guests].map(x=>"<td>"+escapeHtml(String(x||"—"))+"</td>").join("")+"</tr>").join("")||'<tr><td colspan="4">No contacts yet. Open Campaigns to import your guest list.</td></tr>';
 
     if ($("#contactsTop")) {
         $("#contactsTop").textContent = contacts.length;
@@ -692,7 +891,7 @@ function render() {
                             ${[callDetail,failureDetail,warnDetail,durationDetail,inboundDetail,retryDetail,attemptDetail].some(Boolean)
                               ? '<details><summary>Call details</summary>'+[callDetail,failureDetail,warnDetail,durationDetail,inboundDetail,retryDetail,attemptDetail].join('')+'</details>' : ''}
                         </td>
-                        <td>${escapeHtml(contact.rsvp || (status === "Call ended" ? "Awaiting RSVP result" : "—"))}</td>
+                        <td>${escapeHtml(rsvpLabel(contact) || (status === "Call ended" ? "Awaiting RSVP result" : "—"))}</td>
                         <td>${escapeHtml(contact.guests || "—")}</td>
                     </tr>
                 `;
@@ -1867,7 +2066,11 @@ $("#rpDownload")?.addEventListener("click", async () => {
         const saved = JSON.parse(localStorage.getItem("ssChecklist") || "{}");
         ids.forEach((id) => { const el = document.getElementById(id); if (el && id in saved) { if (el.type === "checkbox") el.checked = !!saved[id]; else el.value = saved[id]; } });
     } catch (e) { /* storage may be blocked: the defaults are fine */ }
-    function render() {
+    function rsvpLabel(c) {
+    if (!c.rsvp) return "";
+    return ["Completed","Incomplete"].includes(c.status) ? c.status + " · " + c.rsvp : c.rsvp;
+}
+function render() {
         const language = LANG[document.getElementById("voiceLanguage")?.value || ""] || "English";
         const speed = Number(document.getElementById("voiceSpeed")?.value || 1).toFixed(1);
         const seconds = Number(document.getElementById("maxCallSeconds")?.value || 50);
@@ -1936,10 +2139,66 @@ $("#rpDownload")?.addEventListener("click", async () => {
 document.getElementById('webhookNode').onclick=()=>toast("Webhook settings require Super Admin access.");
 {% endif %}
 const targetPanel=location.hash.slice(1);
-if(['build','knowledge','tests','campaigns','sheet','webhook'].includes(targetPanel)){
+if(['roles','appearance','build','knowledge','tests','campaigns','sheet','webhook'].includes(targetPanel)){
  const link=targetPanel==='sheet'?document.getElementById('rsvpSheetNode'):targetPanel==='webhook'?document.getElementById('webhookNode'):document.querySelector('.tabs [data-tab="'+targetPanel+'"]');
  link?.click();
 }
 </script>
 {% endif %}
+<script>
+(()=>{
+ const team=document.getElementById('lsTeam'), form=document.querySelector('#appearance form');
+ const palette={Violet:['#6943e9','#eeeaff','#392282'],Teal:['#08786d','#dff6f2','#11484a'],Blue:['#205ec7','#e5efff','#193979']};
+ function preview(){
+  const colors=palette[form.elements.theme.value];
+  if(colors)['--accent','--tint','--deep'].forEach((v,i)=>document.documentElement.style.setProperty(v,colors[i]));
+  form.querySelector('.preview').style.padding=form.elements.density.value==='Compact'?'12px':'20px';
+ }
+ form.addEventListener('change',preview);
+ form.addEventListener('reset',()=>setTimeout(preview,0));
+ preview();
+ let busy=false;
+ async function loadTeam(){
+  if(!team||busy||team.querySelector('form'))return;
+  busy=true;
+  try{
+   const response=await fetch('/settings/roles',{cache:'no-store'});
+   if(response.status===401||response.redirected&&new URL(response.url).pathname==='/login'){location.assign('/login');return}
+   if(!response.ok)throw Error();
+   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+   const rows=doc.querySelectorAll('main form.line');
+   if(!rows.length)throw Error();
+   const card=document.createElement('section');card.className='settings-card';
+   const title=document.createElement('h2'); title.textContent='Team members';card.append(title);
+   for(const row of rows)card.append(document.importNode(row,true));
+   team.replaceChildren(card);
+  }catch{team.textContent='Team list unavailable. Check the server settings route or select Roles & Access to retry.'}
+  finally{busy=false}
+ }
+ document.querySelectorAll('.ls-settings').forEach(panel=>{
+  panel.addEventListener('submit',async e=>{
+   e.preventDefault();
+   const f=e.target, data=Object.fromEntries(new FormData(f)),msg=panel.querySelector('[role=status]');
+   if(data.role&&!confirm('Change '+f.querySelector('strong').textContent+' to '+data.role+'?'))return;
+   const save=f.querySelector('.save'); if(!save||save.disabled)return;
+   save.disabled=true;msg.textContent='Saving…';
+   try{
+    const r=await fetch('/settings/'+panel.id,{method:'POST',headers:{'Content-Type':'application/json','X-Vaani-Settings':'1'},body:JSON.stringify(data)});
+    if(r.status===401||r.redirected){location.assign('/login');return}
+    const result=await r.json();
+    if(!r.ok||!result.ok)throw Error(result.detail||'Unable to save.');
+    msg.textContent='Changes saved.';
+    if(panel.id==='appearance'){history.replaceState(null,'','#appearance');location.reload()}
+   }catch(err){msg.textContent=err.message}
+   finally{save.disabled=false}
+  });
+ });
+ document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  const key=b.dataset.tab;
+  if(key==='roles')loadTeam();
+  if(key==='roles'||key==='appearance'||['#roles','#appearance'].includes(location.hash))history.replaceState(null,'','#'+key);
+ }));
+ if(location.hash==='#roles')loadTeam();
+})();
+</script>
 </body></html>

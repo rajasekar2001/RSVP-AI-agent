@@ -1,7 +1,7 @@
 {% set member=request.state.member %}
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-{% set title={'appearance':'Appearance','roles':'Roles & access','overview':'Call overview'}[section] %}
+{% set title={'appearance':'Appearance','roles':'Roles & Access','overview':'Call overview'}[section] %}
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <title>{{ title }} · La Sirene</title>
 <style>
@@ -39,7 +39,129 @@ main>.voice-shortcuts{margin:0 0 20px;padding:12px;border-radius:15px}
 </style>
 <style>nav .vlink[aria-current=page]{background:var(--tint);color:var(--accent)}
 @media(max-width:820px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));white-space:normal}nav .logo{grid-column:1/-1}nav .vlink{padding:4px;gap:4px;font-size:13px;justify-content:center;text-align:center}}
-@media(max-width:520px){nav .vlink svg{display:none}}</style><style>.ls-brand-mark{flex:none;object-fit:contain;vertical-align:middle}.genie-pill .ls-brand-mark{width:22px;height:22px;margin-right:5px}.vbrand,.logo{white-space:nowrap}</style><style>img.ls-brand-mark{background:transparent;border:0;box-shadow:none;outline:0;padding:0}</style></head>
+@media(max-width:520px){nav .vlink svg{display:none}}</style><style>.ls-brand-mark{flex:none;object-fit:contain;vertical-align:middle}.genie-pill .ls-brand-mark{width:22px;height:22px;margin-right:5px}.vbrand,.logo{white-space:nowrap}</style><style>img.ls-brand-mark{background:transparent;border:0;box-shadow:none;outline:0;padding:0}</style><style>
+@media(min-width:821px){body>header.topbar{margin-left:224px}}
+#reportModal{position:fixed;inset:0;background:#15163260;display:none;place-items:center;z-index:60}
+#reportModal.open{display:grid}
+#reportModal .modal-card{background:white;padding:24px;border-radius:20px;position:relative}
+#reportModal .x{position:absolute;right:16px;top:12px;font-size:22px;border:0}
+#reportModal label{display:block;cursor:auto;border:0;background:none;font-size:13px;margin:0 0 6px;padding:0;font-weight:500}
+#reportModal input:not([type=checkbox]),#reportModal select{border:1px solid #dddde8;border-radius:8px;padding:9px;max-width:100%;width:100%;font:14px Arial}
+#reportModal #rpFormat{width:auto}#reportModal .black{color:white}
+#headerToast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#202033;border-radius:12px;color:white;z-index:80}
+</style><style id="hide-scrollbars">
+html, body, * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+</style>
+<script>
+(function(){
+ const root=document.documentElement,key='laSirene.displayMode';
+ function show(value){
+   const dark=value==='dark';
+   root.dataset.mode=dark?'dark':'light';
+   document.querySelectorAll('[data-ls-mode]').forEach(b=>{
+     if(b.dataset.lsMode==='toggle'){
+       b.title=dark?'Switch to light mode':'Switch to dark mode';
+       b.setAttribute('aria-label',b.title);
+     }else b.setAttribute('aria-pressed',String(b.dataset.lsMode===root.dataset.mode));
+   });
+ }
+ let value='light';
+ try{value=localStorage.getItem(key)}catch(e){}
+ show(value);
+ document.addEventListener('DOMContentLoaded',()=>show(root.dataset.mode));
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('[data-ls-mode]');
+   if(!b)return;
+   show(b.dataset.lsMode==='toggle'?(root.dataset.mode==='dark'?'light':'dark'):b.dataset.lsMode);
+   try{localStorage.setItem(key,root.dataset.mode)}catch(e){}
+ });
+ window.addEventListener('storage',e=>{if(e.key===key)show(e.newValue)});
+})();
+</script>
+<style>
+body button.ls-mode{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;min-width:36px;min-height:36px;margin:0;padding:7px 10px;border:1px solid #dadeeb;border-radius:11px;background:#f5f6fb;color:#353953;font:600 14px system-ui;cursor:pointer}
+.ls-mode svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.ls-mode:focus-visible{outline:3px solid #967aff;outline-offset:2px}
+body button.ls-mode:hover,body button.ls-mode[aria-pressed=true]{border-color:var(--accent,#6943e9);color:var(--accent,#6943e9);background:var(--tint,#eeeaff)}
+.ls-pair{display:flex;gap:10px}
+.ls-pair button{flex:1}
+.card{position:relative}
+.card>button.ls-mode{position:absolute;right:16px;top:16px}
+html[data-mode=light] .ls-mode .sun,html[data-mode=dark] .ls-mode .moon{display:none}
+html[data-mode=dark]{color-scheme:dark;--surface:#191f2f;--soft:#242d41;--ink:#f1f4ff;--quiet:#bcc6dc;--edge:#354059;--bright:color-mix(in srgb,var(--accent,#6943e9) 38%,white);--tint:color-mix(in srgb,var(--accent,#6943e9) 26%,#171e30)!important}
+html[data-mode=dark],html[data-mode=dark] body{background:#101522!important;color:var(--ink)}
+html[data-mode=dark] body :is(nav,.tabs,header.topbar,.card,.panel,.vlist,.vstats>div,.settings-card,.modal-card,.hero-input,.suggestion,.test-agent-card,.voice-shortcuts,.genie-pill,.stats>div){background:var(--surface)!important;color:var(--ink);box-shadow:none}
+html[data-mode=dark] body :is(input,textarea,select,fieldset,th,td,tr,nav,.tabs,.panel,.card,.settings-card,.vlist,.vstats>div,.topbar,.line,.modal-card,.setup-row,.card-actions,.phone-setup,.test-agent-card,.type-row){border-color:var(--edge)!important}
+html[data-mode=dark] body :is(input:not([type=radio],[type=checkbox]),textarea,select,option,th,.mode-tabs,.phone-setup,.ghost,.upload-btn,.card-actions button,button.ls-mode,.flask,.bulb,[style*="background:#f"],[style*="background: #f"]){background:var(--soft)!important;color:var(--ink)!important;border-color:var(--edge)}
+html[data-mode=dark] body :is(.vbrand,.logo,.vstats strong,.vstats b,.card-title-btn,h1,h2,h3,legend,label,td,.modal-card .x){color:var(--ink)}
+html[data-mode=dark] body :is(.mini-transcript,.mini-transcript .a,.vstats span,.vhead span,.suggestion p,.muted,.sub,.hint,.alt,.vlabel,.top-right,.tab,.tabs .vlink,.vlink,.mode-tabs button,small,.setup-row span,[style*="color:#3"],[style*="color:#5"],[style*="color:#6"],[style*="color:#8"]){color:var(--quiet)!important}
+html[data-mode=dark] body :is(.tabs .tab.active,.tabs .tab:hover,.tabs .vlink:hover,.vlink[aria-current],.vlink:hover,.contact-chip,.role-badge,.read-note,.ls-mode[aria-pressed=true],.ls-mode:hover,.ghost:hover){color:var(--bright)!important;background:var(--tint)!important;border-color:var(--bright)}
+html[data-mode=dark] body :is(.alt a,summary,.stats b,a:not(.vlink,.logo,.vbrand,.black,.ghost)){color:var(--bright)}
+html[data-mode=dark] body :is(.black,.save,.mode-tabs button.active,#sendChat,#startCall){background:var(--accent,#6943e9);color:white!important}
+html[data-mode=dark] body .vhero button{background:white;color:#181d30}
+html[data-mode=dark] body :is(.ready,[style*="color:#0f"],[style*="color:#16"]){color:#7ee5c3!important}
+html[data-mode=dark] body .ready{background:#123932}
+html[data-mode=dark] body :is(.err,.hang,[style*="color:#dc"],[style*="color:#b9"]){color:#ffa6a6!important}
+html[data-mode=dark] body :is(.err,.hang){background:#482533}
+html[data-mode=dark] body [style*="color:#b4"]{color:#ffc279!important}
+html[data-mode=dark] ::placeholder{color:#aab6cf}
+@media(max-width:540px){body header.topbar .top-right{grid-template-columns:repeat(4,auto)}body header.topbar .role-badge{grid-column:3/-1}}
+</style>
+<style id="ls-dashboard-spacing">
+:root{--ls-side:clamp(16px,2vw,24px);--ls-top:18px;--ls-gap:12px}
+{% if member.get('density')=='Compact' %}
+:root{--ls-side:14px;--ls-top:14px;--ls-gap:10px}
+{% endif %}
+@media(max-width:600px){
+ :root{--ls-side:14px;--ls-top:15px;--ls-gap:12px}
+}
+body .modal-card{box-sizing:border-box;padding:var(--ls-top) var(--ls-side)}
+body .modal-card>h2:first-of-type{margin-top:0;padding-right:30px;overflow-wrap:anywhere}
+
+body main{padding-inline:4%;max-width:1460px;box-sizing:border-box}
+body main>.settings-card,body main .stats>.settings-card{
+ box-sizing:border-box;min-width:0;padding:var(--ls-top) var(--ls-side)
+}
+body main .settings-card>p:first-child{margin-top:0}
+body main .line{align-items:center;gap:var(--ls-gap)}
+body main .line strong{min-width:0;overflow-wrap:anywhere}
+body main .settings-card fieldset{min-width:0;margin-inline:0}
+@media(max-width:820px){body main{padding-inline:15px}}
+
+body main>.settings-card{margin:var(--ls-top) 0}
+body main .settings-card :is(fieldset,.preview){
+ box-sizing:border-box;max-width:100%;padding:var(--ls-top) var(--ls-side);margin:0 0 var(--ls-top)
+}
+body main .settings-card .line{padding:var(--ls-gap) 0;flex-wrap:wrap}
+body main .settings-card .line:last-child{padding-bottom:0}
+body main .settings-card .line select{max-width:100%}
+body main .stats{gap:var(--ls-gap)}
+body main .stats>.settings-card{margin:0}
+body main .ls-pair{flex-wrap:wrap;gap:var(--ls-gap)}
+</style>
+<style>
+html[data-mode="dark"] form.settings-card > button[type="reset"] {
+  background:#242d41;
+  color:#ffffff;
+  border-color:#71819d;
+}
+html[data-mode="dark"] form.settings-card > button[type="reset"]:hover {
+  background:#354059;
+}
+html[data-mode="dark"] form.settings-card > button[type="reset"]:focus-visible {
+  outline:2px solid #bcc6dc;
+  outline-offset:3px;
+}
+</style>
+</head>
 <body>
 <script>
 async function confirmLogout(button) {
@@ -60,7 +182,8 @@ async function confirmLogout(button) {
 <a class="vlink" href="/settings/appearance" {% if section|default('') == 'appearance' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M9 3v6M15 15v6"/></svg>Appearance</a>
 
 <a class="vlink" href="/#build"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M22 10v4"/></svg>Voice Agent</a><a class="vlink" href="/#knowledge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM12 5v14"/></svg>Knowledge Base</a><a class="vlink" href="/#tests"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v4H9zM8 5H5v16h14V5h-3M8 14l3 3 5-6"/></svg>Test Scenarios</a><a class="vlink" href="/#campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg>Campaigns</a><a class="vlink" href="/#sheet"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg>RSVP Sheet</a><a class="vlink" href="/#webhook"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h6v6H3zM15 9h6v6h-6zM9 12h6"/></svg>Webhook</a></nav>
-<main><header><span class="role-badge">{{ request.state.role }}</span><button id="exit">Log out</button></header>
+{% include 'workspace_header.html' %}
+<main>
 <h1>{{ title }}</h1><p id="msg" role="status"></p>
 {% if section=='overview' %}
 <p>Read-only summary of the current campaign</p><div class="stats">{% for name,value in metrics.items() %}<div class="settings-card">{{ name }}<b>{{ value }}</b></div>{% endfor %}</div>
@@ -76,13 +199,13 @@ async function confirmLogout(button) {
 {% else %}<p>Only a Super Admin can assign roles.</p>{% endif %}
 {% else %}
 <form class="settings-card"><p>Choose how the workspace looks for your account.</p>
-<fieldset><legend>Accent colour</legend>{% for t in themes %}<label><input type="radio" name="theme" value="{{ t }}" {% if member.get('theme','Violet')==t %}checked{% endif %}><i style="background:{{ ['#6943e9','#08786d','#205ec7'][loop.index0] }}"></i>{{ t }}</label>{% endfor %}</fieldset>
+<fieldset><legend>Display mode</legend><div class="ls-pair"><button class="ls-mode" type="button" data-ls-mode="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</button><button class="ls-mode" type="button" data-ls-mode="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/></svg>Dark</button></div><small>Saved automatically in this browser.</small></fieldset><fieldset><legend>Accent colour</legend>{% for t in themes %}<label><input type="radio" name="theme" value="{{ t }}" {% if member.get('theme','Violet')==t %}checked{% endif %}><i style="background:{{ ['#6943e9','#08786d','#205ec7'][loop.index0] }}"></i>{{ t }}</label>{% endfor %}</fieldset>
 <fieldset><legend>Layout density</legend>{% for d in densities %}<label><input type="radio" name="density" value="{{ d }}" {% if member.get('density','Comfortable')==d %}checked{% endif %}>{{ d }}</label>{% endfor %}</fieldset>
 <div class="preview">PREVIEW<strong>RSVP voice agent</strong>Campaign overview</div><button class="save">Save appearance</button> <button type="reset">Undo</button></form>
 {% endif %}</main>
 <script>
 const msg=document.querySelector('#msg');
-document.querySelector('#exit').onclick = event => confirmLogout(event.currentTarget);
+document.querySelector('#logoutBtn').onclick = event => confirmLogout(event.currentTarget);
 const palette={Violet:['#6943e9','#eeeaff','#392282'],Teal:['#08786d','#dff6f2','#11484a'],Blue:['#205ec7','#e5efff','#193979']};
 function preview(){
  const theme=document.querySelector('[name=theme]:checked')?.value;
@@ -103,4 +226,159 @@ document.onsubmit=async e=>{
  history.replaceState(null,'','#saved');location.reload()
  }catch(err){msg.textContent=err.message;msg.scrollIntoView()}
 }
-</script></body></html>
+</script>{% if request.state.role in ['Admin','Super Admin'] %}
+<div id="reportModal" class="modal"><div class="modal-card" style="width:min(720px,94vw);max-height:90vh;overflow:auto">
+  <button class="x" id="reportClose" type="button">×</button>
+  <h2 style="margin-top:0">Download report</h2>
+  <p class="muted">Choose what to include, filter the rows, then pick a file type. Leave a filter empty to include everything.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+    <div><label>Search (name, phone, guest)</label><input id="rpSearch" placeholder="e.g. John Doe"></div>
+    <div><label>Call type <span class="muted">(none ticked = all)</span></label><div id="rpDirection"><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Outbound"> Outbound (AI called)</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Inbound"> Inbound (they called AI)</label></div></div>
+    <div><label>Status <span class="muted">(none ticked = all)</span></label><div id="rpStatus"><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Ready"> Ready</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Calling"> Calling</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Call ended"> Call ended</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Completed"> Completed</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="No answer"> No answer</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Busy"> Busy</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Failed"> Failed</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Inbound call"> Inbound call</label></div></div>
+    <div><label>RSVP <span class="muted">(none ticked = all)</span></label><div id="rpRsvp"><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Yes"> Yes</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="No"> No</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="Maybe"> Maybe</label><label style="display:flex;gap:6px;align-items:center;margin:0 0 4px;color:#333;font-size:13px"><input type="checkbox" style="width:auto" value="none"> No RSVP yet</label></div></div>
+    <div><label>Guests</label><select id="rpGuests"><option value="">Any</option><option value="yes">Only with guests</option><option value="no">Only without guests</option></select></div>
+    <div><label>From date</label><input id="rpFrom" type="date"></div>
+    <div><label>To date</label><input id="rpTo" type="date"></div>
+    <div><label>Min duration (s)</label><input id="rpMin" type="number" min="0"></div>
+    <div><label>Max duration (s)</label><input id="rpMax" type="number" min="0"></div>
+    <div style="align-self:end"><label style="display:flex;gap:8px;align-items:center"><input id="rpOver" type="checkbox" style="width:auto"> Only calls over the time limit</label></div>
+  </div>
+  <label style="margin-top:14px">Columns</label>
+  <div id="rpColumns" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 12px;font-size:13px"></div>
+  <p class="muted" id="rpNote" style="margin:12px 0 4px"></p>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px">
+    <label style="margin:0">File type</label>
+    <select id="rpFormat"><option value="xlsx">Excel (.xlsx)</option><option value="csv">CSV (.csv)</option><option value="pdf">PDF (.pdf)</option><option value="json">JSON (.json)</option></select>
+    <button id="rpDownload" class="black" type="button">⬇ Download</button><button id="rpClear" class="ghost" type="button">Clear filters</button>
+  </div>
+  <div id="tokenRow" hidden><label for="reportToken">Recordings access token for transcript exports</label><input type="password" id="reportToken" autocomplete="off"></div>
+</div></div>
+<div id="headerToast" role="status" hidden></div>
+<script>
+{% raw %}
+(()=>{
+const $ = s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+let timer;
+function toast(text,ms=3500){
+ const box=$('#headerToast');box.textContent=text;box.hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>box.hidden=true,ms);
+}
+const REPORT_COLUMNS = [
+  ["name","Name"],["phone","Phone"],["direction","Direction"],["status","Status"],["call_status","Call result"],
+  ["rsvp","RSVP"],["guests","Guests"],["guest_count","Guest count"],["duration","Duration (s)"],
+  ["over_limit","Over time limit"],["call_time","Call time"],["rsvp_source","RSVP source"],
+  ["failure_reason","Failure reason"],["attempt_id","Attempt ID"],["interaction_id","Interaction ID"],["transcript","Transcript"]
+];
+const REPORT_DEFAULTS = ["name","phone","direction","status","rsvp","guests","guest_count","duration","call_time"];
+
+function selected(sel) { return $$(`${sel} input:checked`).map(o => o.value); }
+
+function reportBody(format) {
+    const filters = {
+        search: $("#rpSearch").value.trim(),
+        direction: selected("#rpDirection"),
+        status: selected("#rpStatus"),
+        rsvp: selected("#rpRsvp"),
+        date_from: $("#rpFrom").value, date_to: $("#rpTo").value,
+        min_duration: $("#rpMin").value, max_duration: $("#rpMax").value,
+        over_limit_only: $("#rpOver").checked
+    };
+    const g = $("#rpGuests").value;
+    if (g) filters.has_guests = g === "yes";
+    const columns = $$("#rpColumns input:checked").map(i => i.value);
+    return { filters, columns, format };
+}
+
+async function reportRequest(format) {
+    const body = reportBody(format);
+    const headers = {"Content-Type": "application/json"};
+    if (body.columns.includes("transcript")) {
+        if(format==="preview"){
+            body.columns=body.columns.filter(k=>k!=="transcript");
+            if(!body.columns.length)body.columns=["name"];
+        }else{
+            const token=$("#reportToken").value.trim();
+            if(!token)throw new Error("Enter your recordings access token to export transcripts.");
+            headers["X-Recordings-Token"]=token;
+        }
+    }
+    const res = await fetch("/api/report", {method: "POST", headers, body: JSON.stringify(body)});
+    if (!res.ok) {
+        let reason = `HTTP ${res.status}`;
+        try { reason = (await res.json()).detail || reason; } catch (_) {}
+        throw new Error(reason);
+    }
+    return res;
+}
+
+let reportMatches = null;
+
+async function updateReportCount() {
+    $("#tokenRow").hidden=!reportBody("preview").columns.includes("transcript");
+    try {
+        const d = await (await reportRequest("preview")).json();
+        reportMatches = d.count;
+        $("#rpNote").textContent = d.count
+            ? `${d.count} of ${d.total} rows match your filters.`
+            : `0 of ${d.total} rows match your filters - click "Clear filters" to include everything.`;
+        $("#rpNote").style.color = d.count ? "" : "#b45309";
+    } catch (e) { reportMatches = null; $("#rpNote").textContent = e.message; }
+}
+
+function clearReportFilters() {
+    $$("#reportModal #rpDirection input, #reportModal #rpStatus input, #reportModal #rpRsvp input, #reportModal #rpOver").forEach(i => i.checked = false);
+    ["#rpSearch", "#rpFrom", "#rpTo", "#rpMin", "#rpMax"].forEach(s => { $(s).value = ""; });
+    $("#rpGuests").value = "";
+    updateReportCount();
+}
+
+function openReport() {
+    const host = $("#rpColumns");
+    if (!host.children.length) {
+        host.innerHTML = REPORT_COLUMNS.map(([k, l]) =>
+            `<label style="display:flex;gap:6px;align-items:center;margin:0;color:#333"><input type="checkbox" style="width:auto" value="${k}" ${REPORT_DEFAULTS.includes(k) ? "checked" : ""}> ${l}</label>`).join("");
+        $("#reportModal").addEventListener("change", updateReportCount);
+        $("#rpSearch").addEventListener("input", updateReportCount);
+    }
+    $("#reportModal").classList.add("open");
+    updateReportCount();
+}
+
+$("#reportBtn")?.addEventListener("click", openReport);
+$("#reportClose")?.addEventListener("click", () => ($("#reportToken").value="",$("#reportModal").classList.remove("open")));
+$("#rpClear")?.addEventListener("click", clearReportFilters);
+$("#rpDownload")?.addEventListener("click", async () => {
+    try {
+        await updateReportCount();
+        if (reportMatches === 0) { toast("No rows match the filters. Click Clear filters first.", 6000); return; }
+        const format = $("#rpFormat").value;
+        const res = await reportRequest(format);
+        const blob = await res.blob();
+        const cd = res.headers.get("Content-Disposition") || "";
+        const name = (cd.match(/filename="([^"]+)"/) || [])[1] || `rsvp_report.${format}`;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        toast(`Downloaded ${name}`);
+    } catch (e) { toast(e.message, 6000); }
+});
+
+
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape")($("#reportToken").value="",$("#reportModal").classList.remove("open"))});
+const button=$("#resetBtn");
+if(button)button.onclick=async()=>{
+if (button.disabled || !window.confirm("Are you sure you want to reset the dashboard for everyone?\n\nThis clears contacts, RSVP results, call history and the knowledge base. Agent, test and webhook settings will return to their defaults. This cannot be undone.")) return;
+button.disabled=true;
+try{
+ const r=await fetch('/api/reset',{method:'POST'});
+ if(!r.ok)throw Error('Reset failed (HTTP '+r.status+')');
+ window.dispatchEvent(new Event('campaign-reset'));
+ toast('Dashboard reset');
+}catch(err){toast(err.message)}finally{button.disabled=false}
+};
+})();
+{% endraw %}
+</script>{% endif %}</body></html>
