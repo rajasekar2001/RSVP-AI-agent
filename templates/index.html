@@ -210,7 +210,50 @@ body .modal-card>h2:first-of-type{margin-top:0;padding-right:30px;overflow-wrap:
 .ls-settings button.save{background:var(--accent);color:white;border-color:transparent}
 .ls-settings button[type=reset]:hover{background:var(--tint)}
 .ls-settings [role=status]:not(:empty){margin:12px 0;color:var(--bright,var(--accent))}
-</style><style>header.topbar .top-right{margin-inline-start:auto}</style></head>
+</style><style>header.topbar .top-right{margin-inline-start:auto}</style><style>
+#lsSidebar .vbrand{margin-inline:3px;gap:6px;flex:none}
+#lsSidebar #lsFold{display:inline-flex;justify-content:center;align-items:center;flex:none;margin-left:auto;width:32px;min-width:32px;height:32px;min-height:32px;padding:0;border:1px solid var(--edge,#dce2eb);background:var(--soft,#f7f8fc);color:var(--ink,#45516a);border-radius:9px;cursor:pointer}
+#lsSidebar #lsFold svg{display:block}
+#lsSidebar #lsFold:hover{background:var(--tint);color:var(--bright,var(--accent))}
+#lsSidebar button:focus-visible{outline:2px solid var(--bright,var(--accent));outline-offset:1px}
+#lsSidebar .vbrand #lsFold{margin:0}
+#lsSidebar .vbrand .ls-nav-text{font-size:21px}
+#lsSidebar .vbrand{position:sticky;top:0;z-index:2;background:var(--surface,#fff)}
+html.ls-folded #lsSidebar :is(.ls-nav-text,.vlabel){display:none!important}
+html.ls-folded #lsSidebar>button{display:flex;justify-content:center;align-items:center;gap:0;padding:0;min-width:0;height:42px;min-height:40px}
+html.ls-folded #lsSidebar>button svg{display:block;width:20px;height:20px;flex:none}
+html.ls-folded #lsSidebar .contact-chip{display:block;margin:0;text-align:center;padding:7px 2px;overflow-wrap:anywhere}
+@media(min-width:921px){
+ html.ls-folded body{padding-left:86px}
+ html.ls-folded body #lsSidebar{width:86px;padding:12px 8px;gap:5px;box-sizing:border-box}
+ html.ls-folded #lsSidebar .vbrand{justify-content:center;margin:0 0 6px;padding-block:4px;gap:6px}
+ html.ls-folded #lsSidebar .vbrand img.ls-brand-mark{width:28px;height:28px}
+ html.ls-folded #lsSidebar>button{width:46px;align-self:center}
+ html.ls-folded #lsSidebar .contact-chip{margin-top:auto}
+}
+@media(max-width:920px){
+ #lsSidebar .vbrand{grid-column:1/-1;width:100%;margin:0;padding:4px 6px}
+ #lsSidebar #lsFold{width:40px;height:40px}
+ html.ls-folded body #lsSidebar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ html.ls-folded #lsSidebar .vbrand .ls-nav-text{display:inline!important}
+ html.ls-folded #lsSidebar>button{width:100%}
+}
+@media(min-width:600px) and (max-width:920px){
+ html.ls-folded body #lsSidebar{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+</style>
+<style>
+@media (min-width:921px){
+ body #lsSidebar{height:100vh;height:100dvh;box-sizing:border-box;padding-bottom:12px;display:flex;flex-direction:column}
+ body #lsSidebar>.contact-chip,html.ls-folded body #lsSidebar>.contact-chip{
+  flex:0 0 auto;align-self:stretch;margin: auto 0 0;position:sticky;bottom:0;z-index:3;
+  text-align:center;box-sizing:border-box;box-shadow:0 8px 0 8px var(--surface,#fff)
+ }
+ body #lsSidebar{scroll-padding-bottom:60px}
+ body #lsSidebar>button,html.ls-folded body #lsSidebar>button{flex:1 0 0px;min-height:36px;height:auto;margin-block:0}
+ body #lsSidebar>.vlabel{flex:none}
+}
+</style></head>
 <body>
 <script>
 async function confirmLogout(button) {
@@ -228,12 +271,40 @@ async function confirmLogout(button) {
 </script>
 {% set reader = request.state.role == 'User' %}
 <div class="orb orb1"></div><div class="orb orb2"></div>
-<nav class="tabs"><div class="vbrand"><img class="ls-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRhMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlMTY1MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYzg1MDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGcgaWQ9ImhhbGYiPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik0wIDkzIDY3IDcgOTEgMiAxMTYgMjIgNjggODQgMTExIDExOCA5MiAxNDIgNjggMTQ3WiIvPjxwYXRoIGZpbGw9IiNlZDg1MDAiIGQ9Ik0wIDkzIDI1IDg4IDkyIDE0MiA2OCAxNDdaIi8+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTIzIDg4IDkxIDIgMTE3IDIyIDY5IDg0IDExMiAxMTggOTIgMTQzWiIvPjwvZz4KPHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI2hhbGYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxMDAgMTAwKSIvPgo8L3N2Zz4K" width="36" height="36" alt="">La Sirene</div><small class="vlabel">WORKSPACE</small><button type="button" class="tab active"  data-tab="overview"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Overview</button>
+<nav class="tabs" id="lsSidebar" aria-label="Workspace"><div class="vbrand"><button id="lsFold" type="button" aria-expanded="true" aria-label="Minimize sidebar" aria-controls="lsSidebar">
+<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18" stroke-width="2"/></svg></button><img class="ls-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRhMGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjkwMDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlMTY1MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlYzg1MDAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPGcgaWQ9ImhhbGYiPjxwYXRoIGZpbGw9InVybCgjYikiIGQ9Ik0wIDkzIDY3IDcgOTEgMiAxMTYgMjIgNjggODQgMTExIDExOCA5MiAxNDIgNjggMTQ3WiIvPjxwYXRoIGZpbGw9IiNlZDg1MDAiIGQ9Ik0wIDkzIDI1IDg4IDkyIDE0MiA2OCAxNDdaIi8+PHBhdGggZmlsbD0idXJsKCNhKSIgZD0iTTIzIDg4IDkxIDIgMTE3IDIyIDY5IDg0IDExMiAxMTggOTIgMTQzWiIvPjwvZz4KPHVzZSB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeGxpbms6aHJlZj0iI2hhbGYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCAxMDAgMTAwKSIvPgo8L3N2Zz4K" width="36" height="36" alt=""><span class="ls-nav-text">La Sirene</span>
+</div><small class="vlabel">WORKSPACE</small><button type="button" class="tab active"  data-tab="overview" title="Overview" aria-label="Overview"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span class="ls-nav-text">Overview</span></button>
 
-<button type="button" class="tab ls-nav" data-tab="roles"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 5q6 3 0 6M18 14q4 1 4 7"/></svg>Roles &amp; Access</button>
-<button type="button" class="tab ls-nav" data-tab="appearance"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M9 3v6M15 15v6"/></svg>Appearance</button>
+<button type="button" class="tab ls-nav" data-tab="roles" title="Roles &amp; Access" aria-label="Roles &amp; Access"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 5q6 3 0 6M18 14q4 1 4 7"/></svg><span class="ls-nav-text">Roles &amp; Access</span></button>
+<button type="button" class="tab ls-nav" data-tab="appearance" title="Appearance" aria-label="Appearance"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M9 3v6M15 15v6"/></svg><span class="ls-nav-text">Appearance</span></button>
 
-<button type="button" class="tab"  data-tab="build"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M22 10v4"/></svg>Voice Agent</button><button type="button" class="tab"  data-tab="knowledge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM12 5v14"/></svg>Knowledge Base</button><button type="button" class="tab"  data-tab="tests"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v4H9zM8 5H5v16h14V5h-3M8 14l3 3 5-6"/></svg>Test Scenarios</button><button type="button" class="tab"  data-tab="campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg>Campaigns</button><button type="button" class="node" id="rsvpSheetNode" data-tab="campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg>RSVP Sheet</button><button type="button" class="node" id="webhookNode" ><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h6v6H3zM15 9h6v6h-6zM9 12h6"/></svg>Webhook</button><span class="contact-chip"><b id="contactsTop">{% if reader %}{{ metrics["Contacts"] }}{% endif %}</b> contacts</span></nav><style>
+<button type="button" class="tab"  data-tab="build" title="Voice Agent" aria-label="Voice Agent"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 2v20M18 7v10M22 10v4"/></svg><span class="ls-nav-text">Voice Agent</span></button><button type="button" class="tab"  data-tab="knowledge" title="Knowledge Base" aria-label="Knowledge Base"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM12 5v14"/></svg><span class="ls-nav-text">Knowledge Base</span></button><button type="button" class="tab"  data-tab="tests" title="Test Scenarios" aria-label="Test Scenarios"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3h6v4H9zM8 5H5v16h14V5h-3M8 14l3 3 5-6"/></svg><span class="ls-nav-text">Test Scenarios</span></button><button type="button" class="tab"  data-tab="campaigns" title="Campaigns" aria-label="Campaigns"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg><span class="ls-nav-text">Campaigns</span></button><button type="button" class="node" id="rsvpSheetNode" data-tab="campaigns" title="RSVP Sheet" aria-label="RSVP Sheet"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18v14H3zM3 10h18M9 10v9"/></svg><span class="ls-nav-text">RSVP Sheet</span></button><button type="button" class="node" id="webhookNode"  title="Webhook" aria-label="Webhook"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h6v6H3zM15 9h6v6h-6zM9 12h6"/></svg><span class="ls-nav-text">Webhook</span></button><span class="contact-chip" title="Contacts"><b id="contactsTop">{% if reader %}{{ metrics["Contacts"] }}{% endif %}</b><span class="ls-nav-text" id="lsContactLabel"> {{ "contact" if reader and metrics["Contacts"] == 1 else "contacts" }}</span></span></nav>
+<script>
+(()=>{
+ const root=document.documentElement,button=document.getElementById('lsFold');
+ const mobile=matchMedia('(max-width:920px)');
+ const key=()=>mobile.matches?'laSirene.menu.mobile':'laSirene.menu.desktop';
+ function apply(folded){
+  root.classList.toggle('ls-folded',folded);
+  button.setAttribute('aria-expanded',String(!folded));
+  button.title=folded?'Expand menu':'Minimize menu';
+  button.setAttribute('aria-label',button.title);
+ }
+ function restore(){
+  let folded=false;
+  try{folded=localStorage.getItem(key())==='1'}catch(e){}
+  apply(folded);
+ }
+ button.addEventListener('click',()=>{
+  const folded=!root.classList.contains('ls-folded');
+  apply(folded);
+  try{localStorage.setItem(key(),folded?'1':'0')}catch(e){}
+ });
+ restore();
+ mobile.addEventListener('change',restore);
+})();
+</script>
+<style>
 header.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:20;height:auto;min-height:70px;margin:0;background:white;padding:10px 4%;border-bottom:1px solid #ececf1;font:14px Arial,sans-serif;color:#191a31}
 header.topbar .top-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#62636a}
 header.topbar .ghost{background:#f3f3f5;color:#555;border:0;border-radius:10px;padding:8px 13px;font:13px Arial,sans-serif;cursor:pointer}
@@ -314,7 +385,7 @@ header.topbar .role-badge{display:inline-block;white-space:nowrap;line-height:18
 {% endfor %}
 </div></section></main>
 <script>
-const menuButtons=document.querySelectorAll('.tabs button');
+const menuButtons=document.querySelectorAll('.tabs button[data-tab], .tabs .node');
 function selectPanel(key){
  const dest=document.getElementById(key);
  if(!dest?.classList.contains('panel'))return;
@@ -794,6 +865,7 @@ function render() {
 
     if ($("#contactsTop")) {
         $("#contactsTop").textContent = contacts.length;
+        document.getElementById("lsContactLabel").textContent = contacts.length === 1 ? " contact" : " contacts";
     }
 
     if ($("#contactCount")) {
